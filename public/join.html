@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>加入公會｜羅斯福路四段一號</title>
+<meta name="description" content="申請加入 WoW: Forever 台灣區公會「羅斯福路四段一號」">
+<link rel="icon" type="image/png" href="guild-icon.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#14110d;color:#eadfc8;font:16px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+.w{max-width:640px;margin:auto;padding:20px 16px 60px}a{color:#f2b632}
+h1{font:900 28px/1.2 "Noto Serif TC",serif;color:#f2b632;margin:8px 0 6px}.hint{color:#c8b896;font-size:14px;margin:4px 0}
+.card{background:#1f1a14;border:1px solid #3a3024;border-radius:8px;padding:16px;margin-top:16px}
+label{display:block;margin:12px 0 4px;font-weight:700}label small{font-weight:400;color:#c8b896}
+input,select,textarea{width:100%;background:#14110d;color:#eadfc8;border:1px solid #5a4a30;border-radius:6px;padding:9px 10px;font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#f2b632}
+textarea{min-height:96px;resize:vertical}
+.row{display:flex;gap:12px}.row>div{flex:1}
+button{margin-top:16px;font:inherit;font-weight:700;background:#f2b632;color:#3a2a10;border:1px solid #f2b632;border-radius:6px;padding:9px 18px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#msg{min-height:1.6em;margin-top:10px;font-weight:600}#msg.ok{color:#8fd08f}#msg.err{color:#f0a49a}
+.done{text-align:center;padding:24px 8px}.done b{color:#f2b632;font-size:20px}
+</style></head><body><div class="w">
+<p><a href="index.html">← 回首頁</a></p>
+<h1>加入公會</h1>
+<p class="hint">想加入「羅斯福路四段一號」？留下遊戲角色的資料，管理員看到後會在遊戲裡密你。</p>
+<div class="card" id="box">
+<form id="f" autocomplete="off">
+<label for="name">角色名稱</label>
+<input id="name" maxlength="24" required placeholder="遊戲裡的角色名">
+<div class="row">
+<div><label for="cls">職業</label>
+<select id="cls" required><option value="">請選擇</option><option>戰士</option><option>聖騎士</option><option>獵人</option><option>盜賊</option><option>牧師</option><option>薩滿</option><option>法師</option><option>術士</option><option>德魯伊</option></select></div>
+<div><label for="level">等級</label>
+<input id="level" type="number" min="1" max="60" required inputmode="numeric" placeholder="1～60"></div>
+</div>
+<label for="discord">Discord 名稱 <small>（選填）</small></label>
+<input id="discord" maxlength="40" placeholder="方便管理員找你">
+<label for="note">想說的話 <small>（選填，例如常上線時間、想打的副本）</small></label>
+<textarea id="note" maxlength="300"></textarea>
+<div class="hp" aria-hidden="true"><label for="website">網站</label><input id="website" tabindex="-1"></div>
+<p class="hint">只需要遊戲資料，請不要填電話、Email 或其他個人資料。申請內容只有管理員看得到。</p>
+<button id="go" type="submit">送出申請</button>
+<p id="msg"></p>
+</form>
+</div>
+<p class="hint" style="margin-top:28px"><a href="join-admin.html" style="color:#8a7a5c">管理員看申請</a></p>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+$('f').onsubmit=async e=>{e.preventDefault();const m=$('msg');m.className='';m.textContent='送出中…';$('go').disabled=true;
+try{const r=await fetch('/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('name').value,cls:$('cls').value,level:$('level').value,discord:$('discord').value,note:$('note').value,website:$('website').value})});
+let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.error||('錯誤 '+r.status));
+$('box').innerHTML='<div class="done"><b>申請送出了！</b><p>管理員看到後會在遊戲裡密你，記得常上線看看。</p><p><a href="index.html">回首頁</a></p></div>';}
+catch(err){m.className='err';m.textContent=err.message;$('go').disabled=false}};
+</script>
+</body></html>

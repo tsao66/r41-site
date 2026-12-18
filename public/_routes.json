@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/",
+    "/index.html",
+    "/hyjal",
+    "/barrow-deeps",
+    "/onyxia",
+    "/guides",
+    "/gold",
+    "/lv60",
+    "/winterveil",
+    "/addon"
+  ],
+  "exclude": []
+}

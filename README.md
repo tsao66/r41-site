@@ -1,0 +1,32 @@
+# r41-site
+
+公會「羅斯福路四段一號」網站 **r41.site** 的原始碼（魔獸世界：永恆 台灣區）。
+
+- 主機：Cloudflare Pages 專案 `roosevelt41`（Direct Upload，Pages advanced mode `_worker.js`）
+- 資料庫：D1 `r41-board`，綁定名稱 `DB`（需求互助留言、本週開團區塊、加入公會申請）
+- 管理密碼：Secret `ADMIN_PASSWORD`，只存在 Cloudflare，**不在這個 repo 裡**
+
+## 資料夾
+
+| 路徑 | 內容 |
+|---|---|
+| `public/` | 線上部署 `529275fb`（2026-12-18 08:54 TW）的完整快照，和 Cloudflare 上的檔案逐位元相同（插件 zip 除外，放在 r41-addon）。含 `_worker.js`、`_routes.json` |
+| `pages-final/` | 首頁和 8 個攻略頁「訪客實際看到」的版本。線上這幾頁是較舊的檔案，由 `_worker.js` 即時套用修正（台灣用語、首頁區塊等）；這裡是套用後的整份 HTML，下次整理部署時可直接取代 `public/` 對應檔案 |
+| `drafts/dungeons.html` | 一般副本影片專區（hmy 影片），**尚未上線** |
+| `schema.sql` | D1 資料表：posts、blocks、block_history、join_requests |
+| `scripts/patches/` | 產生 `_worker.js` 內頁面修正（台灣用語替換等）的腳本與 patches.json |
+| `scripts/homepage/` | 產生首頁公會裝備統計的腳本與樣板。需要的公會成員原始資料（roster/gear）沒有放進 repo |
+| `wrangler.toml.example` | 本機測試用的 wrangler 設定範例 |
+
+## 頁面
+
+首頁 `/`、`/board`（需求互助）、`/guides`、`/onyxia`、`/barrow-deeps`、`/hyjal`、`/winterveil`、`/gold`（賺G攻略）、`/lv60`、`/addon`、`/drakefire`（龍火護符）、`/brd`（黑石深淵）、`/raids-edit`（管理員編輯本週開團）、`/join`、`/join-admin`。
+
+## 部署注意
+
+每次部署要經 Pages API，並一起帶上 `_worker.js` + `_routes.json`，且保留 D1 綁定和 `ADMIN_PASSWORD`。
+在 Cloudflare 後台直接上傳 zip 會讓留言板後端消失。每次部署都是完整快照，一次只能有一個人部署。
+
+## 沒有放進來的東西
+
+公會成員裝備/名單原始資料（gear、roster 的 jsonl、xlsx、批次檔、page-data）、預覽草稿資料夾、抓取的參考原始資料。

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>60 級之後做什麼（永恆）</title>
+<link rel="icon" type="image/png" href="guild-icon.png">
+<meta name="claude:search" content="A World of Warcraft: Forever guide page for a guild: what to do after reaching level 60, including the weekly Booty Bay and Gadgetzan quests, level 60 dungeons and keys, must-do quest chains (Drakefire Amulet, Mount Hyjal bag, Lord Valthalak tier 0.5), reputations, legacy points, PvP, raid prep and the epic mount. Dark stone and gold look matching the guild gear page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d2,#14110d);--pan:light-dark(#fbf6ea,#1f1a14);--ink:light-dark(#2a2016,#eadfc8);--mut:light-dark(#6d5d48,#a8987c);--line:light-dark(#d6c7a6,#3a3024);--gold:light-dark(#8a5a00,#f2b632);--lnk:light-dark(#005fbf,#7fb8ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:900;color:#f2b632}
+h2{font-size:26px;margin:0 0 6px;color:var(--gold)}
+h3{font-size:18px;margin:18px 0 6px;color:var(--ink)}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:light-dark(#2a2016,#0c0a07);color:#eadfc8;padding:28px 0 22px;border-bottom:3px solid #b8860b}
+header p{margin:8px 0 0;color:#c8b896;max-width:70ch}
+.back{display:inline-block;margin-bottom:12px;color:#f2b632;text-decoration:none;font-weight:600}
+.back:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a:hover{color:var(--gold);border-color:var(--gold)}
+section{padding:26px 0 10px;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+.note{background:var(--pan);border:1px solid var(--line);border-left:4px solid #b8860b;border-radius:6px;padding:10px 14px;margin:12px 0}
+.note ul{margin:4px 0;padding-inline-start:1.2em}
+ul.g{list-style:none;padding:0;margin:6px 0}
+ul.g li{padding:8px 0;border-top:1px solid var(--line)}
+ul.g li:first-child{border-top:0}
+ul.g a,main p a,.note a,ol.q a,ul.c a{color:var(--lnk);font-weight:600;text-decoration:none}
+ul.g a:hover,main p a:hover,.note a:hover,ol.q a:hover,ul.c a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;margin-right:6px;vertical-align:1px;border:1px solid var(--line);color:var(--mut)}
+.tag.yt{border-color:#c4302b;color:light-dark(#b0201b,#ff6b66)}.tag.bh{border-color:#0d8fb5;color:light-dark(#0a6f8c,#5fd0f0)}.tag.nga{border-color:#a0522d;color:light-dark(#8a4520,#e8a070)}.tag.web{border-color:#5a8a2f;color:light-dark(#3f6a1d,#9fd36a)}
+.tag.new{border-color:#b8860b;color:var(--gold)}
+.why{display:block;color:var(--mut);font-size:15px}
+ol.q{padding-inline-start:1.4em}ol.q li{margin:8px 0}ol.q b{color:var(--gold)}
+ul.c{list-style:none;padding:0;margin:8px 0}
+ul.c li{position:relative;padding:8px 0 8px 30px;border-top:1px solid var(--line)}
+ul.c li:first-child{border-top:0}
+ul.c li::before{content:"☐";position:absolute;left:4px;top:7px;color:var(--gold);font-size:18px;line-height:1.4}
+ul.c b{color:var(--gold)}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--gold);font-weight:600;white-space:nowrap}
+.tw{overflow-x:auto}
+.src{color:var(--mut);font-size:13px}
+footer{color:var(--mut);font-size:14px;padding:22px 0 40px}
+</style><!--tw1--></head><body>
+<header><div class="w">
+<a class="back" href="index.html">← 回公會首頁（裝備統計）</a>
+<h1>60 級之後做什麼</h1>
+<p>《魔獸世界：永恆》滿等後的建議清單：每週任務、60 級地城和鑰匙、必做任務線、聲望、傳承點數、PvP，還有開團前的準備。整理自 NGA 無限總版、17173（無限服）、巴哈姆特、Wowhead、Conquest Capped、World of Matticus 等討論和攻略，只收永恆版的內容。2026-12-17 整理。</p>
+</div></header>
+<nav><div class="w"><a href="#first">剛到 60</a><a href="#weekly">每週必做</a><a href="#dungeon">地城與鑰匙</a><a href="#quests">必做任務</a><a href="#rep">聲望</a><a href="#legacy">傳承點數</a><a href="#pvp">PvP</a><a href="#raid">團本準備</a><a href="#entry">團本入口</a><a href="#darkmoon">暗月馬戲團</a><a href="#mount">千金馬</a><a href="#src">資料來源</a></div></nav>
+<main class="w">
+
+<div class="note" style="margin-top:20px"><b>看之前先知道</b>
+<ul>
+<li>永恆的新內容（每週任務、傳承、海加爾山、新地城）台服譯名還沒有統一，本頁任務名後面附英文，實際名稱以遊戲內為準。</li>
+<li>藏寶海灣的每週任務每週輪替不同版本，接之前先看一下 NPC 這週要哪個地城。</li>
+<li>標 <span class="tag new">永恆新增</span> 的是經典版沒有的內容。</li>
+<li>標 <span class="tag nga">NGA</span> 的是 NGA 無限總版玩家的說法。NGA 是國服，價格、熱修正和「副本一小時一次」這類規則跟台灣區不一定一樣，金額只當方向參考。</li>
+</ul></div>
+
+<section id="first"><h2>剛到 60：先做這幾件事</h2>
+<p class="sub">大多數攻略一致建議的順序，做完再開始刷地城。</p>
+<ul class="c">
+<li><b>回主城找職業訓練師</b>：學完練等時跳過的技能，點第 51 點天賦。第一次重置天賦只要 1 金。</li>
+<li><b>學雙天賦</b>：40 級就能學，訓練師收 50 金。坦補、坦輸或 PvE／PvP 換來換去的人一定要買。</li>
+<li><b>重新分配傳承點數</b> <span class="tag new">永恆新增</span>：練等用的傳承天賦可以重置，換成滿等用得到的（專業、講價這類）。</li>
+<li><b>專業衝到 300</b>：製作類專業 150、225、300 各給 1 點傳承點數（採集類不給）。開團前要能做藥水、抗性裝。</li>
+<li><b>換插件和介面</b>：關掉練等插件，裝團隊框架、仇恨、計時類插件；補師把 40 人團隊框架設好。</li>
+<li><b>清背包和任務紀錄</b>：放棄沒什麼獎勵的任務，用不到的東西寄給分身。</li>
+<li><b>注意任務金幣</b>：永恆 60 級做任務不再把經驗值換成金幣，不過 48 級以上很多任務本身就直接給金，沒做完的高等任務還是值得清。</li>
+</ul>
+<p class="src">來源：Conquest Capped、mein-mmo、17173</p>
+</section>
+
+<section id="weekly"><h2>每週必做</h2>
+
+<h3>藏寶海灣：皮克斯的「需求」每週任務（In Demand） <span class="tag new">永恆新增</span></h3>
+<p>荊棘谷藏寶海灣，拍賣場附近，站在木箱上的哥布林 <b>皮克斯（Pix Xizzix，約 28.4, 75.8）</b>。60 級可接，打完指定地城的尾王回來交。</p>
+<div class="tw"><table>
+<tr><th>版本</th><th>要打的地城</th></tr>
+<tr><td>古代精靈珍品（Ancient Elven Curiosities）</td><td>厄運之槌東、西、北三區</td></tr>
+<tr><td>黑石法律文件（Blackrock Legal Records）</td><td>黑石塔上層、黑石塔下層、黑石深淵</td></tr>
+<tr><td>瘟疫紀錄（Plague Records）</td><td>通靈學院、斯坦索姆（兩邊）</td></tr>
+<tr><td>泰坦遺物（Titan Relics）</td><td>阿塔哈卡神廟、黑喉要塞、塑造者殿堂</td></tr>
+</table></div>
+<p><b>獎勵</b>：一個安德麥錢袋（Undermine Satchel），隨機開出可以賣店的寶物：金塊 10 金、巨型石英 20 金、銀項鍊 40 金、金戒指 100 金，另外附一些材料。每週重置時沒交的任務會被收回。</p>
+<p><span class="tag nga">NGA</span> 國服玩家說三本加路上掉落保底約 30～40 金，要兩三小時；也有人說常常只有約 10 金，法系幾乎沒掉落。沉沒神廟不給安德麥幣，黑喉要塞和塑造者殿堂有給。很多人是靠這個每週任務才去打新地城，順便拿傳承點數（11/25、12/3）。</p>
+
+<h3>加基森：PvP 每週任務（Field of Honor） <span class="tag new">永恆新增</span></h3>
+<p>塔納利斯加基森的 <b>維齊克（Wizzik Dustfizz，約 51.8, 27.2）</b>，60 級可接，每週開放一階，沒做到的週可以補做。</p>
+<div class="tw"><table>
+<tr><th>週</th><th>要做什麼</th><th>獎勵</th></tr>
+<tr><td>1</td><td>決鬥贏 10 場</td><td>300 榮譽＋500 軍銜點數</td></tr>
+<tr><td>2</td><td>打完 3 場戰歌峽谷</td><td>300 榮譽＋500 軍銜點數</td></tr>
+<tr><td>3</td><td>在戰歌峽谷擊殺 25 個敵對玩家</td><td>300 榮譽＋500 軍銜點數</td></tr>
+<tr><td>4</td><td>打完 3 場阿拉希盆地</td><td>榮譽、軍銜點數＋<b>1 點傳承點數</b></td></tr>
+<tr><td>7、10</td><td>攻略還沒寫出內容</td><td>各 1 點傳承點數</td></tr>
+</table></div>
+<p>暴雪官方說明：每個賽季有三個 PvP 任務給傳承點數。不打 PvP 的人，前幾週決鬥、戰歌也很好達成。</p>
+
+<h3>團本每週重置</h3>
+<p>黑龍（40 人）、地深獸穴（10 人）、海加爾山之巔（20 人）都是每週重置，攻略在 <a href="guides.html">團本攻略</a>。</p>
+<p class="src">來源：Conquest Capped、World of Matticus、LePrestore、暴雪官方 PvP 進度說明、17173</p>
+</section>
+
+<section id="dungeon"><h2>60 級地城、鑰匙與安德麥幣</h2>
+<h3>60 級地城</h3>
+<div class="tw"><table>
+<tr><th>地城</th><th>說明</th></tr>
+<tr><td>黑喉要塞（Blackmaw Hold）<span class="tag new">永恆新增</span></td><td>55–60 級五人，艾薩拉封閉大門後面，沒有入場條件。最深處通往地深獸穴。</td></tr>
+<tr><td>塑造者殿堂（Shaper's Terrace）<span class="tag new">永恆新增</span></td><td>58–60 級五人，安戈洛環形山北邊山丘。要先在各地收集能量水晶啟動控制台。整理站說是開團前最好的藍裝來源之一。</td></tr>
+<tr><td>黑石深淵、黑石塔上／下層、厄運之槌、通靈學院、斯坦索姆</td><td>經典 60 級地城都還在，但永恆把掉落表全部翻新過。T0 套裝掉在黑石塔、通靈學院、斯坦索姆。</td></tr>
+</table></div>
+<p>永恆的地城掉了拾取綁定的綠裝或藍裝，全隊符合資格的人都會自動解鎖它的塑形外觀。</p>
+
+<h3>黯淡的安德麥幣（Tarnished Undermine Real） <span class="tag new">永恆新增</span></h3>
+<ul>
+<li>55 級以上地城的首領會掉，每個首領每天最多掉一次，身上最多存 250 枚。</li>
+<li>拿去藏寶海灣找皮克斯換團本前的戒指、披風、腰帶、飾品，還有聖契、圖騰這類職業聖物，價格 50～125 枚。17173 提到 100 枚可換一條刺客腰帶。</li>
+</ul>
+
+<h3>鑰匙（一隊有人有就好，自己有比較方便）</h3>
+<ul>
+<li><b>晉升印章（Seal of Ascension）</b>：開黑石塔上層，龍火護符也會用到。黑石塔下層小怪掉「未裝飾的晉升印章」，拿去找維埃蘭（Vaelan），再收集三個將軍的寶石（沃許加斯、歐莫克、維姆薩拉克），最後到塵泥沼澤用龍火鍛造。</li>
+<li><b>月牙鑰匙（Crescent Key）</b>：做完厄運之槌東區取得，開西區和北區，每週任務、刷材料都會用到。</li>
+<li><b>暗爐鑰匙</b>（黑石深淵）、<b>骷髏鑰匙</b>（通靈學院，要到安戈洛火羽山澆鑄）、<b>斯坦索姆城市鑰匙</b>。</li>
+</ul>
+<p class="src">來源：Conquest Capped、World of Matticus、17173、kwcomm 永恆攻略整理站</p>
+</section>
+
+<section id="quests"><h2>必做任務線</h2>
+<ol class="q">
+<li><b>龍火護符（Drakefire Amulet）</b>：打黑龍的門票，放背包就好不用裝備。聯盟從燃燒平原摩根的崗哨開始，部落從荒蕪之地卡加斯開始，最後都要打黑石塔上層的達基薩斯將軍。聯盟每一步在 <a href="guides.html#amulet">團本攻略：龍火護符</a>。</li>
+<li><b>海加爾山郵差包：恢復通訊 → 未凍結的貨物 → 巔峰郵遞（Mending Communications → Unfrozen Deliveries → Top of the Post）</b> <span class="tag new">永恆新增</span>：55–56 級以上，在海加爾山永恆之巔找塞貝莉亞（Sebelia）接，送信到冬泉谷永望鎮找旅店老闆，在附近殺雪人收 4 封失落的信，再送回永恆之巔。獎勵 <b>18 格海加爾郵差包＋增加 5% 跑速和游泳速度的飾品</b>。去海加爾山的峽谷都是 60 精英，單人可先在永望鎮做「寒冬荒野的偽裝」拿隱形藥水。</li>
+<li><b>力量帶來平衡（Balance Through Strength）</b> <span class="tag new">永恆新增</span>：海加爾山死木窩的布魯法（Brerufa）接，開啟樹皮地穴聲望，到尊敬可買 <b>18 格樹皮背包</b>。</li>
+<li><b>瓦薩拉克領主（T0.5 地城套裝升級）</b>：聯盟在鐵爐堡王座廳外找德莉亞娜（約 43, 52），部落在奧格瑪找莫克瓦爾（約 35, 38），任務「熱心的建議」。手上要先有 T0 護腕。升級順序固定：護腕 → 腰帶、手套 → 鞋子、護腿、肩膀 → 頭盔、胸甲，最後在黑石塔上層召喚瓦薩拉克。中間有斯坦索姆 45 分鐘限時打瑞文戴爾男爵。
+  <span class="why">全套要花幾百金（Matticus 估 200 金以上），升級會吃掉原本的 T0，附魔也會消失。完成整條任務線給 1 點傳承點數。永恆把九職業的套裝屬性重做過，讓坦克和輸出專精也有能穿的套裝（這一點只有整理站提到，進遊戲看一下套裝屬性再決定）。<span class="tag nga">NGA</span> 國服玩家說做完 T0.5 只剩幾十金，但一套約 500 金、CP 值高；12/17 團本削弱後也有人討論，T1 貴很多，混合職業的 T1 不一定比 T0.5 好。</span></li>
+<li><b>愛與家庭（Love and Family）</b>：西瘟疫之地接，幫老提里奧·弗丁走完故事，要去斯坦索姆血色區。獎勵弗丁的印記戒指，物理和治療開荒都好用。<span class="why"><span class="tag nga">NGA</span> 國服玩家回報護送段 BUG 很多；國服 12/17 藍帖說已修復後續任務。卡住的話先看一下最近的公告。</span></li>
+<li><b>拯救公主</b>：黑石深淵救出茉艾拉公主。部落拿奧格瑪之眼（法系戒指），聯盟拿鐵爐堡的頌歌石（Songstone of Ironforge）。</li>
+<li><b>黎明之印／黎明符文</b>：東瘟疫之地銀色黎明的任務線，收集天譴檔案後二選一（物理或法系飾品），可以在刷斯坦索姆、通靈學院時順手做。</li>
+<li><b>厄運之槌職業書</b>：厄運之槌掉的職業書，交了換職業飾品，例如盜賊拿到埃雷薩拉斯皇家徽記。</li>
+<li><b>阿塔哈卡神廟職業任務</b>：給職業飾品或武器。</li>
+<li><b>其他順手做</b>：術士、聖騎士的 60 級職業坐騎任務；法師到厄運之槌北區書庫做 7 級造水；辛德拉的「幽靈魔導師的委任狀」三步任務可以拿武器，滿等回頭補也行（17173 提到）。</li>
+</ol>
+<p class="src">來源：17173（無限服滿等必做任務線、25 件滿等要做的事）、World of Matticus、Conquest Capped、entertainment14、kwcomm 永恆攻略整理站</p>
+</section>
+
+<section id="rep"><h2>聲望</h2>
+<div class="tw"><table>
+<tr><th>聲望</th><th>在哪裡刷</th><th>值得換的東西</th></tr>
+<tr><td>守望者（The Watchers）<span class="tag new">永恆新增</span></td><td>主要靠地深獸穴團本</td><td>每一階都有戒指（物品等級 60～68）。有影片說友善＋8 塊錠就能換到 1% 命中戒指。<span class="tag nga">NGA</span> 轉 Wowhead：深穴小怪每隻給 5～40 守望者聲望，可以刷到友善，清小怪不會進 CD；前 5 王各掉碎片，聲望夠可以重鑄守望者胸針。</td></tr>
+<tr><td>海加爾守護者（Guardians of Hyjal）<span class="tag new">永恆新增</span></td><td>海加爾山任務</td><td>崇敬可換種子莢，能做兩件製作的團隊套裝；崇拜有外袍。</td></tr>
+<tr><td>樹皮地穴（Barkskin Burrow）<span class="tag new">永恆新增</span></td><td>海加爾山、費伍德森林，57～59 級共 19 個任務</td><td>尊敬買 18 格背包，還有消耗品。</td></tr>
+<tr><td>補給陣營 <span class="tag new">永恆新增</span></td><td>聯盟在赤脊山（艾澤拉斯商務局），部落在貧瘠之地（杜隆塔爾補給後勤）</td><td>把「途中補給箱」裝滿交回去換商人恩惠，買新配方、頭銜、坐騎。工匠文書 12/8 起改成一次性任務，錢不多，主要是聲望。<span class="tag nga">NGA</span> 12/9 聲望系統大改，之前的跑文書攻略已經不適用。</td></tr>
+<tr><td>銀色黎明</td><td>東西瘟疫之地、斯坦索姆、通靈學院</td><td>尊敬、崇敬有專業配方和附魔，刷地城時順便漲。</td></tr>
+<tr><td>木喉要塞</td><td>費伍德森林、冬泉谷</td><td>配方，崇拜有木喉守護者飾品。</td></tr>
+<tr><td>塞納里奧議會</td><td>希利蘇斯</td><td>畢業披風、自然抗性裝。</td></tr>
+<tr><td>瑟銀兄弟會</td><td>黑石深淵、燃燒平原</td><td>火抗和鍛造設計圖，打黑龍要的火抗靠這裡。</td></tr>
+<tr><td>自己的主城</td><td>任務、交布</td><td>尊敬以後騎術和坐騎打 9 折。</td></tr>
+</table></div>
+<p class="src">來源：Conquest Capped、17173、YouTube 守望者聲望戒指影片標題、metabot 永恆聲望列表</p>
+</section>
+
+<section id="legacy"><h2>傳承點數 <span class="tag new">永恆新增</span></h2>
+<p>傳承點數是帳號共用的，花在每個角色的三棵樹（專業、冒險、資源）。一個角色最多花 16 點，自己能賺的上限 29 點。60 級以後只剩「挑戰」給點數：</p>
+<ul>
+<li>打倒 46–60 級地城的尾王（地城探索大師挑戰）</li>
+<li>製作類專業到 150、225、300</li>
+<li>探索整個世界地圖</li>
+<li>做完瓦薩拉克領主（T0.5）任務線</li>
+<li>PvP 軍銜 3、7、10、13、14，以及戰場陣營崇拜；加基森每週 PvP 任務第 4、7、10 週</li>
+<li>團本：打倒黑龍、海加爾山之巔 13 王、地深獸穴 8 王</li>
+</ul>
+<p class="src">來源：Conquest Capped、World of Matticus、kwcomm 永恆攻略整理站</p>
+</section>
+
+<section id="pvp"><h2>PvP</h2>
+<ul>
+<li><b>暗矛群島</b> <span class="tag new">永恆新增</span>：15 對 15 新戰場。聯盟刷塞拉摩遠征軍、部落刷暗矛劫掠者聲望，商人賣飾品、戒指、披風、武器和護甲。</li>
+<li><b>榮譽和軍銜</b>：榮譽買一套精良 PvP 裝，再用勇氣聖印升成史詩。軍銜點數每週有上限，1～14 級每級都有獎勵，14 級是史詩武器。按 C 開角色面板的「玩家對玩家」分頁看進度。</li>
+<li><b>奧特蘭克山谷</b>：入口接「雷矛英雄／霜狼英雄」，贏一場可選一件獎勵。</li>
+<li><b>古拉巴什競技場</b>：開寶箱拿傷害護盾飾品。</li>
+</ul>
+<p class="src">來源：暴雪官方 PvP 進度說明、Conquest Capped、World of Matticus、17173</p>
+</section>
+
+<section id="raid"><h2>團本與開團準備</h2>
+<ul class="g">
+<li><a href="onyxia.html">奧妮克希亞巢穴（黑龍公主，40 人）</a><span class="why">要龍火護符。火抗比經典版更重要。</span></li>
+<li><a href="barrow-deeps.html">地深獸穴五王攻略（10 人）</a><span class="why">守望者聲望主要從這裡來，10 人好湊團。</span></li>
+<li><a href="hyjal.html">海加爾山之巔 13 王攻略（20 人）</a></li>
+<li><a href="guides.html">所有團本攻略與影片</a></li>
+<li><a href="winterveil.html">冬幕節活動</a></li>
+</ul>
+<div class="note"><b>準備清單</b>
+<ul>
+<li>永恆的世界增益（world buff）進地城和團本就沒效果，不用排隊等開龍頭。</li>
+<li>藥水、精煉、食物每次團至少帶一套以上，開團前價格會漲，早點買或自己做。</li>
+<li>T0／T0.5、聲望裝、PvP 裝先補齊。</li>
+<li>熔火之心目前還沒開。</li>
+<li><span class="tag nga">NGA</span> <b>12/17 團本大削弱</b>：國服藍帖公告，有人說尾王血量砍了約 60%。台灣區是否同步以官方公告為準。</li>
+<li><span class="tag nga">NGA</span> <b>專家模式</b>：國服藍帖說 2027-02-05 早上 7 點（北京時間）開，台灣區日期以官方公告為準。</li>
+<li><span class="tag nga">NGA</span> <b>第一個金團</b>：國服玩家說黑石塔上層 10 人常是剛 60 的第一個金團，一趟約花 10～30 金；鑰匙、坦補各補貼 10 金的團，打工的通常分不到什麼，有人建議自己找人組 roll 團（12/13）。</li>
+<li><span class="tag nga">NGA</span> <b>好找隊的職業</b>：國服玩家說牧師、增強薩、德魯伊、暗牧好進團，騎士多、比較難（12/13）。</li>
+<li><span class="tag nga">NGA</span> <b>團本全通以後</b>：裝備慢慢換、練分身、等第二階段（12/17）。</li>
+</ul></div>
+<p class="src">來源：Conquest Capped、World of Matticus、本站團本攻略</p>
+</section>
+
+<section id="entry"><h2>團本入口座標 <span class="tag nga">NGA</span></h2>
+<p class="sub">國服玩家 12/9 整理的座標，在聊天視窗輸入 /way 加座標要有支援的插件（例如 TomTom），沒有的話看地圖對座標。</p>
+<div class="tw"><table>
+<tr><th>地點</th><th>座標</th><th>說明</th></tr>
+<tr><td>冬泉谷</td><td>/way 49.8 47.0</td><td>地深獸穴入口之一，路上怪多，比較難跑。</td></tr>
+<tr><td>海加爾山</td><td>/way 70.1 62.0<br>/way 85.3 33.1</td><td>原文列了兩個點，一個是地深獸穴入口（玩家說這個入口路比較短），另一個是海加爾山之巔。原文沒逐一標，到了看一下。</td></tr>
+<tr><td>黑喉要塞</td><td>地城尾王處</td><td>地深獸穴的第三個入口。</td></tr>
+<tr><td>塵泥沼澤</td><td>/way 52.9 77.6</td><td>奧妮克希亞巢穴（黑龍公主）。</td></tr>
+</table></div>
+<p class="src">來源：NGA 無限總版（2026-12-09）</p>
+</section>
+
+<section id="darkmoon"><h2>暗月馬戲團 <span class="tag nga">NGA</span></h2>
+<ul>
+<li><b>項鍊</b>：國服玩家估最低成本約 100 金，物理項鍊對狂暴戰、野德有用。</li>
+<li><b>背包不用換</b>：直接買 14 格的包比較划算。</li>
+<li><b>傳承</b>：傳承天賦的 10% 聲望加成會影響兌換時要交的材料量。</li>
+</ul>
+<p class="src">來源：NGA 無限總版（2026-12-07）</p>
+</section>
+
+<section id="mount"><h2>千金馬</h2>
+<ul>
+<li>中級騎術（100% 速度）1,000 金，史詩坐騎另外 200 金，合計 1,200 金。</li>
+<li>主城聲望尊敬打 9 折，合計約 1,080 金。</li>
+<li>術士、聖騎士有自己的職業坐騎任務。</li>
+<li>每週藏寶海灣錢袋、清高等任務、地城賣裝和材料都是常見的存錢方式。</li>
+</ul>
+<p class="src">來源：Conquest Capped、17173</p>
+</section>
+
+<section id="src"><h2>資料來源與延伸閱讀</h2>
+<ul class="g">
+<li><span class="tag nga">無限服</span><a href="https://news.17173.com/content/12112026/195034422.shtml" target="_blank" rel="noopener">17173：《魔獸世界》無限服滿級之後必做的任務線</a><span class="why">簡中。龍火護符、愛與家庭、拯救公主、鑰匙、T0.5、海加爾山獨有任務、聲望。</span></li>
+<li><span class="tag nga">無限服</span><a href="https://news.17173.com/content/11252026/201124899.shtml" target="_blank" rel="noopener">17173：無限 25 件滿級要做的事</a><span class="why">簡中。專業、T0.5、傳承、安德麥幣、商人恩惠、PvP 新陣營、厄運之槌職業書。</span></li>
+<li><span class="tag nga">NGA</span><a href="https://bbs.nga.cn/read.php?tid=47983935" target="_blank" rel="noopener">11/26 週常三本</a>（2026-11-25）、<a href="https://bbs.nga.cn/read.php?tid=48029218" target="_blank" rel="noopener">週常常常只有 10 金</a>（12-03）<span class="why">國服。每週任務的實際收穫。</span></li>
+<li><span class="tag nga">NGA</span><a href="https://bbs.nga.cn/read.php?tid=48074265" target="_blank" rel="noopener">團本入口座標</a>（12-09）、<a href="https://bbs.nga.cn/read.php?tid=48075962" target="_blank" rel="noopener">深穴守望者聲望（轉 Wowhead）</a>（12-10）</li>
+<li><span class="tag nga">NGA</span><a href="https://bbs.nga.cn/read.php?tid=48080683" target="_blank" rel="noopener">T0.5 做完只剩幾十金</a>（12-10）、<a href="https://bbs.nga.cn/read.php?tid=48122537" target="_blank" rel="noopener">削弱後還要不要做 T0.5</a>（12-17）</li>
+<li><span class="tag nga">NGA</span><a href="https://bbs.nga.cn/read.php?tid=48121515" target="_blank" rel="noopener">團本大削弱藍貼</a>（12-17）、<a href="https://bbs.nga.cn/read.php?tid=48120360" target="_blank" rel="noopener">專家模式開放日期藍貼</a>（12-17）</li>
+<li><span class="tag nga">NGA</span><a href="https://bbs.nga.cn/read.php?tid=48099581" target="_blank" rel="noopener">黑上金團的勸告</a>（12-13）、<a href="https://bbs.nga.cn/read.php?tid=48097569" target="_blank" rel="noopener">哪些職業好進組</a>（12-13）、<a href="https://bbs.nga.cn/read.php?tid=48121828" target="_blank" rel="noopener">團本全通後幹嘛</a>（12-17）</li>
+<li><span class="tag nga">NGA</span><a href="https://bbs.nga.cn/read.php?tid=48055561" target="_blank" rel="noopener">暗月馬戲團兌換心得</a>（12-07）、<a href="https://bbs.nga.cn/read.php?tid=48120710" target="_blank" rel="noopener">愛與家庭護送 BUG</a>（12-17）</li>
+<li><span class="tag web">文字</span><a href="https://conquestcapped.com/guides/wow-forever/wow-forever-what-to-do-at-60/" target="_blank" rel="noopener">Conquest Capped：What to Do at Level 60 in WoW Forever</a><span class="why">英文，2026-11-26 更新。最完整的一份清單，每週任務、聲望、傳承點數來源都有。</span></li>
+<li><span class="tag web">文字</span><a href="https://worldofmatticus.com/what-to-do-at-level-60-in-wow-forever/" target="_blank" rel="noopener">World of Matticus：What to Do at Level 60 in WoW Forever</a><span class="why">英文，2026-11-20 更新。黑上鑰匙、海加爾郵差包、四種每週任務版本。</span></li>
+<li><span class="tag web">文字</span><a href="https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-weekly-quests-guide/" target="_blank" rel="noopener">LePrestore：WoW Forever Weekly Quests</a><span class="why">英文，2026-11-24。加基森 PvP 每週任務每一週的要求。</span></li>
+<li><span class="tag web">文字</span><a href="https://mein-mmo.de/en/wow-forever-level-60-reached-these-todos-you-need-to-complete-now,1598170/" target="_blank" rel="noopener">mein-mmo：WoW Forever: Level 60 reached? These ToDos you need to complete now</a><span class="why">英文，2026-11-30。剛到 60 的介面、天賦、傳承整理。</span></li>
+<li><span class="tag web">官方</span><a href="https://news.blizzard.com/zh-tw/article/24303316" target="_blank" rel="noopener">暴雪：《魔獸世界：永恆》PvP 進度系統介紹</a><span class="why">繁中。榮譽、軍銜、勇氣聖印、賽季傳承任務。</span></li>
+<li><span class="tag web">文字</span><a href="https://www.wowhead.com/forever/tw/news/everyone-can-collect-books-for-rewards-in-wow-forever-383141" target="_blank" rel="noopener">Wowhead：永恆所有職業都能收集圖書館書本</a><span class="why">暴風城法師塔／幽暗城魔法區交書，10 本換項鍊、20 本換戒指。練等時沒收完可以補。</span></li>
+<li><span class="tag web">整理站</span><a href="https://kwcomm.tw/AI/wow-eternity/endgame-checklist.html" target="_blank" rel="noopener">kwcomm：60 級滿級必做清單</a>、<a href="https://kwcomm.tw/AI/wow-eternity/valthalak-tier-sets-guide.html" target="_blank" rel="noopener">瓦薩拉克領主 T0.5 全攻略</a><span class="why">繁中。新地城和 T0.5 寫得細，但是自動整理站，數字請進遊戲確認。</span></li>
+<li><span class="tag web">文字</span><a href="https://www.entertainment14.net/blog/post/111014260-%E9%AD%94%E7%8D%B8%E4%B8%96%E7%95%8C-%E6%B0%B8%E6%81%86-%E5%85%8D%E8%B2%BB18%E6%A0%BC%E8%83%8C%E5%8C%85%E7%8D%B2%E5%8F%96%E6%94%BB%E7%95%A5" target="_blank" rel="noopener">魔獸世界 永恆 免費 18 格背包獲取攻略</a><span class="why">海加爾郵差包每一步和隱形藥水捷徑。</span></li>
+<li><span class="tag bh">巴哈</span><a href="https://forum.gamer.com.tw/C.php?bsn=5219&amp;snA=681556" target="_blank" rel="noopener">巴哈 WOW 板：《永恆》滿等每週任務，最高可獎勵 100 金</a><span class="why">延伸閱讀，可看板友回覆的每週版本。</span></li>
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=zCiVutZHFHk" target="_blank" rel="noopener">Joe愛玩遊戲：升到 60 級後該做什麼？魔獸滿級才開始 新手必看懶人包</a><span class="why">延伸閱讀，中文影片。</span></li>
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=GMvG1XqyNQE" target="_blank" rel="noopener">守望者聲望戒指照抄版：友善加八塊錠換 1% 命中戒指</a><span class="why">延伸閱讀，中文影片。</span></li>
+</ul>
+</section>
+</main>
+<footer class="w">資料來源：NGA 無限總版、17173（無限服）、巴哈姆特 WOW 板、Wowhead、Conquest Capped、World of Matticus、LePrestore、mein-mmo、暴雪官方。2026-12-17 整理。<br><a class="back" style="color:var(--gold)" href="index.html">← 回公會首頁</a>　<a class="back" style="color:var(--gold)" href="guides.html">團本攻略 →</a></footer>
+</body></html>

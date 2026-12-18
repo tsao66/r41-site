@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>羅斯福路四段一號</title>
+<link rel="icon" type="image/png" href="guild-icon.png">
+<meta name="claude:search" content="A World of Warcraft guild page: guild basic info (members, faction, PvP, founded), raid schedule and guild rules, guide links, then a gear survey of the level-60 members with average item level, item level next to each item, statistics by class, slot, popular items and enchants, a name list of level 1-59 members, and the whole-guild class distribution. Class filter buttons apply to everything.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d2,#14110d);--pan:light-dark(#fbf6ea,#1f1a14);--ink:light-dark(#2a2016,#eadfc8);--mut:light-dark(#6d5d48,#a8987c);--line:light-dark(#d6c7a6,#3a3024);--gold:light-dark(#8a5a00,#f2b632);
+--q0:light-dark(#7a7a7a,#9d9d9d);--q1:light-dark(#3d3d3d,#e8e8e8);--q2:light-dark(#178a00,#2fd300);--q3:light-dark(#005fbf,#3a9bff);--q4:light-dark(#8a2fd6,#b866ff);--q5:light-dark(#c45f00,#ff8000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif TC",serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,48px);font-weight:900;color:var(--gold)}
+h2{font-size:26px;margin:0 0 14px;color:var(--gold)}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:light-dark(#2a2016,#0c0a07);color:#eadfc8;padding:20px 0 26px;border-bottom:3px solid #b8860b}
+header h1{color:#f2b632}header p{margin:8px 0 0;color:#c8b896;max-width:70ch}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:22px}
+.kp div{border-left:3px solid #b8860b;padding:2px 12px}.kp b{display:block;font:900 34px/1.1 "Noto Serif TC",serif;color:#f2b632}.kp span{color:#c8b896;font-size:14px}
+.ban{display:block;width:100%;height:auto;border-radius:10px;border:2px solid #b8860b;box-shadow:0 6px 24px #0008;margin-bottom:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero{margin-top:22px}.hero p{margin:0 0 8px;color:#eadfc8;font-size:17px}
+.bar{display:flex;height:34px;border-radius:4px;overflow:hidden;border:1px solid #5a4a30}
+.bar i{display:block;height:100%}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:8px;color:#c8b896}.lg em{font-style:normal;font-weight:600}
+.gi{margin-top:22px}.gi section{padding:14px 0 6px}.gi h2,.sh{color:#f2b632}.sh{margin-top:26px;font-size:26px}
+.gi p{margin:6px 0;color:#eadfc8;max-width:75ch}.gi .sub{color:#c8b896;font-size:14px}
+.rd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.rc{border:1px solid #5a4a30;border-left:4px solid #f2b632;border-radius:6px;padding:12px 14px;background:#1f1a14}
+.rc b{color:#f2b632;font-size:15px}.rc h3{margin:4px 0;font:900 22px/1.2 "Noto Serif TC",serif;color:#fff}
+.su{columns:2;column-gap:16px;margin:4px 0 0;padding-inline-start:1.2em;font-size:14px;color:#eadfc8}
+figure{margin:16px 0}figure img{width:100%;height:auto;border-radius:6px;border:1px solid #5a4a30;display:block}figcaption{color:#c8b896;font-size:14px;margin-top:6px}
+.dd{border-top:1px solid #3a3024;padding:2px 0}.dd summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:#eadfc8}
+.dd summary:focus-visible{outline:2px solid #f2b632}.dd ul{color:#eadfc8;font-size:15px}
+#rules{padding:12px 0}.rules>.dd{margin-inline-start:14px}.rules>summary{font-size:18px}.rules>summary .sub{font-weight:400}
+@media(max-width:480px){.su{columns:1}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a.on{border-color:var(--gold);color:var(--gold)}
+.cb{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;align-items:center}.cbl{flex:none;color:var(--mut);font-size:14px}
+.cb button{flex:none;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:18px;background:var(--pan);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.cb button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#14110d)}.cb button[aria-pressed=true] .sub{color:inherit}
+.cb button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.who{font:600 16px "Noto Sans TC",sans-serif;color:var(--mut);margin-inline-start:6px}.sh .who{color:#c8b896}
+tr.sel td{background:light-dark(#f3e3b8,#3a2f18)}
+html{scroll-padding-top:110px}
+section{padding:28px 0}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+input,select{font:16px inherit;font-family:inherit;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink);width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.cnt{color:var(--mut);font-size:14px;margin:0 0 8px}
+.m{background:var(--pan);border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+.m>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) repeat(4,minmax(0,.7fr));gap:8px;align-items:center;width:100%;padding:10px 12px;cursor:pointer;min-height:44px}
+.m>button:focus-visible{outline:2px solid var(--gold)}
+.nm{font-weight:600}.sub{color:var(--mut);font-size:13px}
+.n{text-align:end;font-variant-numeric:tabular-nums}
+.hd{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) repeat(4,minmax(0,.7fr));gap:8px;padding:0 12px 6px;color:var(--mut);font-size:13px}
+.hd button{all:unset;cursor:pointer}.hd button.n{text-align:end}.hd .on{color:var(--gold);font-weight:600}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px;padding:4px 12px 12px;border-top:1px solid var(--line)}
+.gr div{display:grid;grid-template-columns:4.5em minmax(0,1fr);gap:6px;font-size:14px;padding:3px 0}
+.gr small{display:block;color:var(--q2);font-size:13px}
+.k{color:var(--mut)}
+.q0{color:var(--q0)}.q1{color:var(--q1)}.q2{color:var(--q2)}.q3{color:var(--q3)}.q4{color:var(--q4)}.q5{color:var(--q5)}
+.b0{background:#9d9d9d}.b1{background:#d8d8d8}.b2{background:#1eaa00}.b3{background:#0070dd}.b4{background:#a335ee}.b5{background:#ff8000}.be{background:light-dark(#cbbd9e,#3a3024)}
+.more{all:unset;display:block;margin:10px auto;padding:10px 18px;border:1px solid var(--gold);color:var(--gold);border-radius:6px;cursor:pointer;min-height:24px}
+table{width:100%;border-collapse:collapse;background:var(--pan)}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}th{color:var(--mut);font-weight:600;font-size:14px}
+td.n,th.n{text-align:end}
+.rows div{display:grid;grid-template-columns:5em minmax(0,1fr) 7em;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.rows .bar{height:22px;border-color:var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:6px;padding:12px 14px}.card h3{margin:0 0 6px;font-size:17px}
+.card ol{margin:0;padding-inline-start:1.6em}.card li{font-size:14px;padding:2px 0}
+.ft{color:var(--mut);font-size:14px}.ft li{margin:4px 0}
+pre,.scroll{overflow-x:auto}
+@media(max-width:700px){.m>button,.hd{grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,.6fr))}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.m>button:hover{background:light-dark(#f3ead6,#2a231a)}}
+.dc{margin:.4em 0 .6em;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.dc a{display:inline-block;padding:.45em .9em;border-radius:6px;background:#5865F2;color:#fff;font-weight:600;text-decoration:none}.dc a:hover{background:#4752c4}.dc a.gd{background:#b8860b;color:#1a140c}.dc a.gd:hover{background:#f2b632}.hub{display:flex;align-items:center;gap:.6em;margin:.5em 0 .2em;padding:.55em .9em;border-radius:6px;background:#f2b632;color:#3a2a10;text-decoration:none;white-space:nowrap;overflow:hidden}.hub b{color:#1a140c;flex:none}.hub span{font-size:.9em;overflow:hidden;text-overflow:ellipsis}.hub:hover{background:#ffc94a}.gbx{margin:.5em 0 .2em;padding:.5em .9em .65em;border:1px solid #b8860b;border-radius:6px}.gbt{margin:0 0 .45em;display:flex;flex-wrap:wrap;align-items:baseline;gap:.15em .8em}.gbt b{color:#f2b632;font-size:1.05em}.gbt span{font-size:.85em;color:#d9c9a3}.dc.gl{margin:0}
+.gt{display:flex;align-items:center;gap:14px}.gt img{width:64px;height:64px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #b8860b55}@media(max-width:560px){.gt img{width:48px;height:48px}}
+.src{display:block;color:var(--mut);font-size:12.5px;line-height:1.35;text-decoration:none}a.src:hover{color:var(--gold);text-decoration:underline}.src.no{font-style:italic}
+.il{color:var(--mut);font-size:12.5px;white-space:nowrap}
+.gin{margin:6px 0 0;color:#eadfc8;font-size:17px}.gin b{color:#f2b632;font-size:20px}.gin .sub{color:#c8b896;font-size:14px}
+.gtab{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.gtab button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.gtab button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#14110d)}.gtab button[aria-selected=true] .sub{color:inherit}
+#ml.hi .m>button,#hd.hi{grid-template-columns:minmax(0,1.8fr) minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,.9fr) repeat(4,minmax(0,.55fr))}
+.pf{font-size:13px;line-height:1.35}
+#ml.lo .lr,#hd.lo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.6fr);gap:8px;align-items:center}
+#ml.lo .lr{padding:10px 12px;min-height:44px}
+.mo{display:none}.rkn{display:inline-block;min-width:2.2em;color:var(--mut);font-variant-numeric:tabular-nums}.ai{font-weight:600;color:var(--gold)}
+#gd .bl{background:light-dark(#cbbd9e,#5a4a30)}#gd>div.sel span:first-child{color:var(--gold);font-weight:600}
+@media(max-width:700px){#ml.hi .m>button,#hd.hi{grid-template-columns:minmax(0,1.8fr) repeat(2,minmax(0,.7fr))}#ml.lo .lr,#hd.lo{grid-template-columns:minmax(0,1.8fr) minmax(0,.5fr)}.hm{display:none!important}.mo{display:inline}}
+</style></head><body>
+<header><div class="w">
+<h1 class="sr">羅斯福路四段一號</h1>
+<img class="ban" src="guild-banner.webp" alt="羅斯福路四段一號・《魔獸世界：永恆》聯盟 公會形象圖" width="1568" height="522">
+<a class="hub" href="board.html"><b>需求互助（留言板）</b><span>開任務團、組副本、找人幫忙做東西</span></a>
+<div class="gbx"><p class="gbt"><b>團本圖文攻略</b><span>削弱後打法，含站位圖</span></p><p class="dc gl"><a class="gd" href="onyxia.html">黑龍公主</a> <a class="gd" href="barrow-deeps.html">地深獸穴五王</a> <a class="gd" href="hyjal.html">海加爾山之巔 13 王</a></p></div>
+<div class="gbx"><p class="gbt"><b>龍火護符專區</b><span>進黑龍公主的通行證，團隊每個人都要有自己的一個</span></p><p class="dc gl df"><a class="gd" href="drakefire.html">龍火護符是什麼・怎麼解</a> <a class="gd" href="brd.html">黑石深淵全解教學</a></p></div>
+<p class="dc"><a href="https://discord.gg/xVNtbh3smq" target="_blank" rel="noopener">加入公會 Discord：discord.gg/xVNtbh3smq</a> <a class="gd" href="addon.html">公會插件下載（0.4.1 BETA）</a> <a class="gd" href="lv60.html">60 級之後做什麼</a> <a class="gd" href="gold.html">賺G攻略</a> <a class="gd" href="guides.html">團本攻略總整理（影片・文章）</a> <a class="gd" href="winterveil.html">冬幕節全流程攻略（12/15～1/2）</a></p>
+<p class="gin" id="gin"></p>
+<p id="lead">魔獸世界：永恆 台灣區。開團資訊與公會規章取自公會 Discord；成員名單與 60 級成員的裝備取自英雄榜，2026-12-17 凌晨讀取，裝備是角色上次登出時身上穿的。</p>
+<div class="gi">
+<section id="raids"><h2>本週開團</h2>
+<div class="rd">
+<div class="rc"><b>12/18（五）19:30 開組・20:00 進副本</b><h3>黑龍公主｜超神騎團（半公會）</h3><p>RL：走召示申馬奇 聯盟外交官。會有一半外面公會的戰場團，需要進戰場 DC。拍裝規則以超神騎公告為主。</p><p><b>入團標準（超神騎 12/16 公告）：</b>單體 DPS 280 以上，自備紅藍水和藥劑，精煉不強求。拍賣：紫裝 80G 起標，黑龍皮和藍綠裝 50G 起標，每次加 10G。分錢：總額分 42 份，RL 和主坦各多 1 份。</p><p><b>請先看攻略：</b><a href="guides.html">團本攻略・黑龍</a></p><p class="sub">報名頻道目前還沒有人報名。</p></div>
+<div class="rc"><b>12/19（六）14:30 開組・15:00 進副本</b><h3>黑龍｜Nappy 團（全公會）</h3><p>公會團，真的有缺才會外找。每週時間另外公告。</p><p class="sub">已報名 10 人（12/13–12/15）：</p><ul class="su"><li>畫地為牢 麻辣鴨舌（盜賊）</li><li>武 川殿（增強薩滿）</li><li>公孫香香（法師）</li><li>Doli Bubblefin（術士）</li><li>躺者等分裝（可輸出可補）</li><li>Along Alone（獵人）</li><li>無敵飛環酸溜溜（牧師）</li><li>恍惚的風 恍神中（聖騎，補）</li><li>貢久陶（聖騎士）</li><li>物理治療師 甘道夫（暗牧）</li></ul></div>
+</div>
+<details class="dd"><summary>公會團本公告（公孫香香）</summary>
+<p class="sub">2026/12/6 下午2:53</p>
+<p>Dear 我們公會是大型休閒聊天公會，加上我和幹部們平日都有工作，所以不會有「公會主導的團本」，目前公會是採取：給想當團長的人開團，團長管理自己的團隊運作方式。(歡迎大家踴躍報名當團長)。</p>
+<p>另外，WOW是個非常非常重視社交的「長期」遊戲，也歡迎大家藉由打副本、團本認識其他公會的人，進而豐富遊戲體驗，所以歡迎大家外出找團。</p>
+<p class="sub">2026/12/16 凌晨1:51</p>
+<p>目前公會有二團黑龍團。<br>1. 超神騎團：固定周五晚上19:30開組，20:00進副本，會有一半他的戰場團朋友。<br>2. Nappy團：每週時間另外公告，暫定周六下午14:30開組，15:00進副本，公會團，真的有缺才會外找。<br>3. 目前尚缺3團RL，有想開團可以告訴我。</p>
+</details>
+<details class="dd"><summary>申請當團長</summary>
+<p class="sub">公孫香香 2026/12/8 下午3:12</p>
+<p>大家好，預計月底會有越來越多人60級，這邊提供本公會的團本RL申請，唯有公會核可的團長，才可以在公會內公開招生，發生爭議公會也才會協助團員處理；另外，我們是大公會，所以公會會同時管理很多團隊(和團長)，想申請當團長的人請填此表，也可以讓大家提早看到選擇適合自己的團隊，填好後直接在這邊送出，不會填可以私訊我。</p>
+<p>【羅斯福路四段一號 團本團長申請表】</p>
+<ul><li>團隊名稱：</li><li>開團時間：</li><li>預計團隊需要人數：</li><li>團隊制度：GKP / 內銷G / DKP / 一需多貪 / Call loot / 純親友團 / 女生團/其他制度(請說明)</li><li>團長ID / TAG：</li><li>後勤長 ID / TAG：（後勤長為管理團隊物資、裝備競標、G、DKP紀錄等等）</li><li>團本幹部成員們 ID / TAG：</li><li>團隊預計使用語音通訊方式?：公會DC/另創DC/其他語音軟體(請說明)</li></ul>
+<p class="sub">頻道說明：當團長要有：責任感、管理能力，其他都可以與團隊一起成長。</p>
+</details>
+</section>
+<section id="rules"><details class="dd rules" id="rulesbox"><summary>公會規章<span class="sub">　點開看全文</span></summary><p class="sub">Discord #規定，公孫香香 2026/12/8 下午3:13 發布。點各條標題展開內容。</p>
+<details class="dd"><summary>一、公會基本精神</summary><p>本公會以「輕鬆遊玩、互相尊重、共同成長」為核心理念。<br>無論是新手或老玩家，都希望大家能以友善態度交流，營造安心、舒服的遊戲空間。</p><p>※本公會以遊戲內角色扮演RP互動為主要營運精神，不鼓勵會員們有現實連結，如私人之間產生現實糾紛，本公會會把二造都移除，請注意這點。</p><p>※也呼籲大家放心玩遊戲，不要涉及現實金錢往來或利益輸送。</p></details>
+<details class="dd"><summary>二、聊天與互動規範</summary><p>公會頻道、隊伍聊天及相關社群平台中，請避免任何形式的：<br>1. 人身攻擊、辱罵、挑釁或歧視言論。<br>2. 性騷擾、不當玩笑或令人不適的發言。<br>3. 引戰、情緒性發言或影響公會氣氛的行為。<br>4. 認真討論各類政治話題。</p><p>聊天可輕鬆、可玩笑，但請注意分寸與他人感受。</p></details>
+<details class="dd"><summary>三、副本與團隊禮儀</summary><p>進行副本、討伐戰或高難度內容時，請遵守基本團隊禮儀：<br>1. 不熟悉機制請主動說明。<br>2. 已答應參加活動請準時到場。<br>3. 避免無故離隊、掛機或消極行為。<br>4. 非職業or天賦優先，胡亂需求，經舉報，嚴重者直接移除公會。<br>5. 團本"惡意"頂價or 頂DKP 者，經舉報直接移除公會。</p><p>老手請多給新手空間與指導，少一點責備，多一點耐心。</p></details>
+<details class="dd"><summary>四、裝備與戰利品分配</summary><p>若進行公會團或約定團，請事先確認裝備與戰利品分配方式，並尊重團隊共識。<br>禁止私自搶裝、事後反悔或引發爭議的行為。</p></details>
+<details class="dd"><summary>五、外掛與違規行為</summary><p>嚴禁使用外掛、腳本或任何影響遊戲公平性的第三方程式。<br>亦不得利用 BUG、漏洞牟取不正當利益，相關行為將依情節嚴重程度處理，必要時交由官方。</p></details>
+<details class="dd"><summary>六、社群與公告遵守</summary><p>請留意公會公告與管理者說明，並配合活動安排與相關規定。<br>對規定有疑問或建議，歡迎私下與管理成員溝通，請勿於公開頻道引發爭執。</p></details>
+<details class="dd"><summary>七、違規處理方式</summary><p>對於違反公會規章之行為，將依情況採取以下處理方式：<br>1. 口頭提醒<br>2. 警告或限制活動參與<br>3. 嚴重者將請離公會</p><p>處理目的在於維護整體氣氛，而非針對個人。</p></details>
+<details class="dd"><summary>混合團守則</summary><p class="sub">公孫香香 2026/12/7 凌晨12:44</p><p>公會歡迎大家開團有外部人士參與，或參與外部公會團隊，惟混合團不受公會管理，如發生糾紛，參加者與團長需自行處理。</p></details>
+</details></section>
+</div>
+<h2 class="sh">60 級裝備統計<span class="who"></span></h2>
+
+<div class="kp" id="kp"></div>
+<div class="hero"><p id="hl"></p><div class="bar" id="hb"></div><div class="lg" id="hlg"></div></div>
+</div></header>
+<nav><div class="w" id="nv"><a href="#raids">開團</a><a href="#rules">規章</a><a href="#members">成員列表</a><a href="#guild">全公會職業</a><a href="#classes">職業</a><a href="#slots">部位品質</a><a href="#items">熱門裝備</a><a href="#enchants">附魔</a><a href="#notes">說明</a></div><div class="w cb" id="cb" role="group" aria-label="依職業篩選裝備統計"></div></nav>
+<main class="w">
+<section id="members"><h2>成員列表</h2>
+<div class="gtab" id="gt" role="tablist" aria-label="成員分組"></div>
+<div class="ctl">
+<input id="q" type="search" placeholder="搜尋角色或裝備名稱" aria-label="搜尋">
+<select id="fc" aria-label="職業"></select><select id="fs" aria-label="主天賦"></select><select id="fl" aria-label="等級" hidden></select>
+</div>
+<p class="cnt" id="cnt"></p>
+<div class="hd" id="hd"></div>
+<div id="ml"></div><button class="more" id="mo" type="button">顯示更多</button>
+</section>
+<section id="guild"><h2>全公會職業分布</h2><p class="cnt">用全公會所有成員計算，不只 60 級。紫色是 60 級，淺色是 1~59 級。</p><div class="rows" id="gd"></div></section>
+<section id="classes"><h2>60 級職業統計<span class="who"></span></h2><div class="scroll" id="ct"></div></section>
+<section id="slots"><h2>60 級各部位品質<span class="who"></span></h2><p class="cnt">每個部位的裝備品質比例（灰色底＝沒穿）。上方職業按鈕可切換。</p><div class="rows" id="st"></div></section>
+<section id="items"><h2>60 級熱門裝備<span class="who"></span></h2><p class="cnt">每個部位最多人穿的前 10 件，戒指與飾品兩格合併計算。</p><div class="two" id="it"></div></section>
+<section id="enchants"><h2>60 級附魔覆蓋<span class="who"></span></h2><div class="rows" id="et"></div><div class="two" id="ed" style="margin-top:14px"></div></section>
+<section id="notes"><h2>說明</h2><ul class="ft" id="nt"></ul></section>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true});
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const M=D.members,LOW=D.low,S=D.slots,T=D.tables,GU=D.guild;
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const SRC=n=>{const x=(D.src||{})[n];if(!x)return '';const t=x[0]+(x[1]=='c'?'・經典版資料':'');const c=x[1]=='n'?'src no':'src';return x[2]?`<a class="${c}" href="https://foreverchanges.pro/zh-tw/item/${x[2]}" target="_blank" rel="noopener">${E(t)}</a>`:`<small class="${c}">${E(t)}</small>`};
+const IL=v=>v==null?'':`<span class="il">物品等級 ${v}</span>`;
+const QN=['粗糙','普通','優秀','精良','史詩','傳說'];
+const GEAR=[0,1,2,3,4,7,8,9,10,11,12,13,14,15,16,17,18];
+const avg=a=>{a=a.filter(x=>x!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:0};
+const QC=['#9d9d9d','#e8e8e8','#2fd300','#3a9bff','#b866ff','#ff8000'];
+// guild info
+$('gin').innerHTML=`<b>${GU.n}</b> 成員・${E(GU.faction)}・${E(GU.type)}・建立於 ${E(GU.founded)}<span class="sub">　60 級 ${GU.n60} 人・1~59 級 ${GU.n-GU.n60} 人</span>`;
+const drawTop=(L,c)=>{
+ const n=L.length;
+ const qc=[0,0,0,0,0,0];let empty=0;
+ L.forEach(m=>GEAR.forEach(i=>{const e=m.i[i];e?qc[e[1]]++:empty++}));
+ const tot=qc.reduce((a,b)=>a+b,0)+empty||1,pct=x=>Math.round(100*x/tot);
+ $('kp').innerHTML=[[n,c?`位 60 級${c}`:'位 60 級成員'],[avg(L.map(m=>m.ai)).toFixed(1),'平均物品等級'],[avg(L.map(m=>m.e)).toFixed(1),'平均每人史詩件數'],[avg(L.map(m=>m.b)).toFixed(1),'平均每人精良件數'],[avg(L.map(m=>m.en)).toFixed(1),'平均附魔件數']].map(([a,b])=>`<div><b>${E(a)}</b><span>${E(b)}</span></div>`).join('');
+ $('hl').textContent=`${c||'60 級成員'} ${tot.toLocaleString()} 個裝備欄裡，精良（藍）佔 ${pct(qc[3])}%，史詩（紫）佔 ${pct(qc[4]+qc[5])}%，優秀（綠）佔 ${pct(qc[2])}%。`;
+ const segs=[5,4,3,2,1,0].map(q=>[q,qc[q]]).filter(x=>x[1]);
+ $('hb').innerHTML=segs.map(([q,v])=>`<i class="b${q}" style="width:${100*v/tot}%" title="${QN[q]} ${v}"></i>`).join('')+(empty?`<i class="be" style="width:${100*empty/tot}%"></i>`:'');
+ $('hlg').innerHTML=segs.map(([q,v])=>`<span><em style="color:${QC[q]}">${QN[q]}</em> ${v}</span>`).join('')+`<span>空 ${empty}</span>`;
+};
+const uniq=a=>[...new Set(a)];
+const ALL=M.concat(LOW);
+const cnt=(A)=>A.reduce((o,m)=>(o[m.c]=(o[m.c]||0)+1,o),{});
+const c60=cnt(M),call=cnt(ALL);
+const cls=Object.entries(call).sort((a,b)=>b[1]-a[1]);
+$('fc').innerHTML='<option value="">全部職業</option>'+cls.map(([c,k])=>`<option value="${E(c)}">${E(c)}</option>`).join('');
+
+$('fl').innerHTML='<option value="">全部等級</option>'+uniq(LOW.map(m=>m.l)).sort((a,b)=>b-a).map(l=>`<option value="${l}">${l} 級</option>`).join('');
+const fillSpec=()=>{const c=$('fc').value,v=$('fs').value;const sp=uniq(M.filter(m=>!c||m.c==c).map(m=>m.s).filter(Boolean)).sort();$('fs').innerHTML='<option value="">全部主天賦</option>'+sp.map(s=>`<option ${s==v?'selected':''} value="${E(s)}">${E(s)}</option>`).join('')};
+fillSpec();
+const COLS={hi:[['nm','角色'],['c','職業／天賦'],['pf','專業'],['ai','平均物品等級',1],['e','史詩',1],['b','精良',1],['sc','品質分數',1],['en','附魔',1]],
+ lo:[['nm','角色'],['c','職業'],['r','種族'],['l','等級',1]]};
+const HIDEM={hi:['c','pf','b','sc','en'],lo:['c','r']};
+let grp='hi',shown=40;const SK={hi:['ai',-1],lo:['l',-1]};const open=new Set();
+const drawHd=()=>{const [sk,sd]=SK[grp];$('hd').innerHTML=COLS[grp].map(([k,t,num])=>`<button type="button" data-k="${k}" class="${num?'n ':''}${sk==k?'on ':''}${HIDEM[grp].includes(k)?'hm':''}">${t}${sk==k?(sd<0?' ▼':' ▲'):''}</button>`).join('')};
+const PF=m=>{const p=(m.pf||[]).filter(x=>x[2]);return p.length?p.map(x=>`${E(x[0])} ${x[1]}`).join('・'):'<span class="sub">—</span>'};
+const gear=m=>`<div class="gr">${m.i.map((e,i)=>`<div><span class="k">${E(S[i])}</span><span>${e?`<span class="q${e[1]}">${E(e[0])}</span> ${IL(e[3])}${e[2]?`<small>${E(e[2])}</small>`:''}${SRC(e[0])}`:'<span class="k">—</span>'}</span></div>`).join('')}<div><span class="k">平均物品等級</span><span>${m.ai??'—'}${m.ni?`<span class="sub">（${m.ni} 件查不到等級，不計）</span>`:''}</span></div><div><span class="k">生命值</span><span>${E(m.hp??'頁面無資料')}</span></div><div><span class="k">天賦</span><span>${E(m.t)}</span></div><div><span class="k">專業</span><span>${(m.pf||[]).length?(m.pf||[]).map(x=>x[2]?`${E(x[0])} ${x[1]}`:`<span class="sub">${E(x[0])} ${x[1]}</span>`).join('・'):'頁面無資料'}</span></div></div>`;
+const draw=()=>{
+ document.querySelectorAll('#gt button').forEach(b=>b.setAttribute('aria-selected',b.dataset.g==grp));
+ $('ml').className=grp;$('hd').className='hd '+grp;
+ $('fs').hidden=grp!='hi';$('fl').hidden=grp!='lo';
+ $('q').placeholder=grp=='hi'?'搜尋角色、裝備或專業（例如 附魔）':'搜尋角色名稱';
+ const q=$('q').value.trim().toLowerCase(),c=$('fc').value,l=$('fl').value,s=$('fs').value;
+ const A=grp=='hi'?M:LOW;
+ let L=A.filter(m=>(!c||m.c==c)&&(grp!='hi'||!s||m.s==s)&&(grp!='lo'||!l||m.l==l)&&(!q||m.n.toLowerCase().includes(q)||(grp=='hi'&&(m.i.some(e=>e&&e[0].toLowerCase().includes(q))||(m.pf||[]).some(x=>x[2]&&x[0].includes(q))))));
+ const [sk,sd]=SK[grp];
+ const key={nm:m=>m.n,c:m=>m.c+(m.s||''),r:m=>m.r,ai:m=>m.ai??-1,pf:m=>{const p=(m.pf||[]).filter(x=>x[2]);return p.length?p.map(x=>x[0]).join('・'):'\uffff'}}[sk]||(m=>m[sk]);
+ L.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*sd||(b.ai??b.l)-(a.ai??a.l)||(a.n>b.n?1:-1)});
+ $('cnt').textContent=`${grp=='hi'?'60 級':'1~59 級'} ${L.length} 位符合`+(q?`（含「${q}」）`:'')+(grp=='lo'?'。1~59 級只列名單，沒有讀裝備。':'。點角色看身上裝備。');
+ const rank=grp=='hi'&&sk=='ai'&&sd<0;
+ $('ml').innerHTML=L.slice(0,shown).map((m,ix)=>grp=='hi'
+  ?`<div class="m"><button type="button" aria-expanded="${open.has(m.n)}" data-n="${E(m.n)}"><span>${rank?`<span class="rkn">${ix+1}</span>`:''}<span class="nm">${E(m.n)}</span><span class="sub mo"> ${E(m.c)}</span></span><span class="hm">${E(m.c)}<span class="sub"> ${E(m.s)}</span></span><span class="hm pf">${PF(m)}</span><span class="n ai">${m.ai??'—'}</span><span class="n q4">${m.e}</span><span class="n q3 hm">${m.b}</span><span class="n hm">${m.sc.toFixed(2)}</span><span class="n hm">${m.en}</span></button>${open.has(m.n)?gear(m):''}</div>`
+  :`<div class="m"><div class="lr"><span><span class="nm">${E(m.n)}</span><span class="sub mo"> ${E(m.c)}・${E(m.r)}</span></span><span class="hm">${E(m.c)}</span><span class="hm">${E(m.r)}</span><span class="n">${m.l}</span></div></div>`).join('');
+ $('mo').hidden=L.length<=shown;$('mo').textContent=`顯示更多（還有 ${L.length-shown} 位）`;
+};
+const reset=()=>{shown=40;draw()};
+['q','fl','fs'].forEach(id=>$(id).addEventListener('input',reset));
+$('fc').addEventListener('input',()=>{fillSpec();reset();drawStats()});
+$('mo').addEventListener('click',()=>{shown+=60;draw()});
+$('gt').addEventListener('click',e=>{const b=e.target.closest('button[data-g]');if(!b)return;grp=b.dataset.g;drawHd();drawCb();reset()});
+$('hd').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,cur=SK[grp];if(k==cur[0])cur[1]=-cur[1];else{cur[0]=k;cur[1]=(k=='nm'||k=='c'||k=='r'||k=='pf')?1:-1}drawHd();draw()});
+$('ml').addEventListener('click',e=>{const b=e.target.closest('button[data-n]');if(!b)return;const k=b.dataset.n;open.has(k)?open.delete(k):open.add(k);draw()});
+$('gt').innerHTML=`<button type="button" role="tab" data-g="hi">60 級<span class="sub"> ${M.length} 人・有裝備</span></button><button type="button" role="tab" data-g="lo">1~59 級<span class="sub"> ${LOW.length} 人・只列名單</span></button>`;
+drawHd();draw();
+// whole guild class distribution
+const drawGuild=c=>{const mx=Math.max(...cls.map(x=>x[1]));
+ $('gd').innerHTML=cls.map(([k,n])=>{const a=c60[k]||0;return `<div class="${k==c?'sel':''}"><span>${E(k)}</span><span class="bar"><i class="b4" style="width:${100*a/mx}%" title="60 級 ${a}"></i><i class="bl" style="width:${100*(n-a)/mx}%" title="1~59 級 ${n-a}"></i></span><span class="sub">${n} 人・${(100*n/ALL.length).toFixed(1)}%（60 級 ${a}）</span></div>`}).join('')};
+const ctab=T['職業統計'];
+const drawClass=c=>{$('ct').innerHTML=`<table class="stack"><thead><tr>${ctab[0].map((h,i)=>`<th class="${i&&i<8?'n':''}">${E(h)}</th>`).join('')}</tr></thead><tbody>${ctab.slice(1).map(r=>`<tr class="${r[0]==c?'sel':''}">${r.map((v,i)=>`<td class="${i&&i<8?'n':''}">${i==0?`<b>${E(v)}</b>`:E(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`};
+const SL=['頭','頸','肩','背','胸','襯衣','外袍','手腕','手','腰','腿','腳','戒指1','戒指2','飾品1','飾品2','主手','副手','遠程/聖物'];
+const drawSlots=L=>{const n=L.length||1;
+ $('st').innerHTML=SL.map((s,i)=>{const v=[0,0,0,0,0,0];let em=0;L.forEach(m=>{const e=m.i[i];e?v[e[1]]++:em++});
+  const ep=Math.round(100*(v[4]+v[5])/n),bp=Math.round(100*(v[3]+v[4]+v[5])/n);
+  return `<div><span>${E(s)}</span><span class="bar">${[5,4,3,2,1,0].filter(q=>v[q]).map(q=>`<i class="b${q}" style="width:${100*v[q]/n}%" title="${QN[q]} ${v[q]}"></i>`).join('')}${em?`<i class="be" style="width:${100*em/n}%" title="空 ${em}"></i>`:''}</span><span class="sub">史詩 ${ep}%・藍以上 ${bp}%</span></div>`}).join('')};
+const GRP=[['頭',[0]],['頸',[1]],['肩',[2]],['背',[3]],['胸',[4]],['手腕',[7]],['手',[8]],['腰',[9]],['腿',[10]],['腳',[11]],['戒指',[12,13]],['飾品',[14,15]],['主手',[16]],['副手',[17]],['遠程/聖物',[18]]];
+const drawItems=L=>{$('it').innerHTML=GRP.map(([s,ix])=>{const c=new Map();L.forEach(m=>ix.forEach(i=>{const e=m.i[i];if(e){const o=c.get(e[0])||{n:0,q:e[1],l:e[3]};o.n++;c.set(e[0],o)}}));
+  const top=[...c.entries()].sort((a,b)=>b[1].n-a[1].n).slice(0,10);
+  return top.length?`<div class="card"><h3>${E(s)}</h3><ol>${top.map(([k,o])=>`<li><span class="q${o.q}">${E(k)}</span> <span class="sub">${o.n} 人</span> ${IL(o.l)}${SRC(k)}</li>`).join('')}</ol></div>`:''}).join('')};
+const EN=[[0,'頭'],[2,'肩'],[3,'背'],[4,'胸'],[7,'手腕'],[8,'手'],[10,'腿'],[11,'腳'],[16,'主手'],[17,'副手']];
+const drawEnch=L=>{const rows=EN.map(([i,s])=>{const has=L.map(m=>m.i[i]).filter(Boolean),c=new Map();has.forEach(e=>{if(e[2])c.set(e[2],(c.get(e[2])||0)+1)});const k=[...c.values()].reduce((a,b)=>a+b,0);return {s,h:has.length,k,top:[...c.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5)}});
+ $('et').innerHTML=rows.map(r=>{const p=r.h?100*r.k/r.h:0;return `<div><span>${E(r.s)}</span><span class="bar"><i class="b4" style="width:${p}%"></i><i class="be" style="width:${100-p}%"></i></span><span class="sub">${Math.round(p)}%（${r.k}/${r.h}）</span></div>`}).join('');
+ $('ed').innerHTML=rows.filter(r=>r.top.length).map(r=>`<div class="card"><h3>${E(r.s)}最常見附魔</h3><ol>${r.top.map(([k,v])=>`<li>${E(k)} <span class="sub">${v} 人</span></li>`).join('')}</ol></div>`).join('')};
+const drawStats=()=>{const c=$('fc').value,L=M.filter(m=>!c||m.c==c),lab=c?`60 級${c} ${L.length} 人`:`60 級 ${L.length} 人`;
+ drawTop(L,c);drawClass(c);drawSlots(L);drawItems(L);drawEnch(L);drawGuild(c);
+ document.querySelectorAll('.who').forEach(x=>x.textContent=`（${lab}）`);
+ document.querySelectorAll('#cb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c))};
+const drawCb=()=>{const cur=$('fc').value;$('cb').innerHTML='<span class="cbl">職業</span>'+[['','全部',ALL.length,M.length],...cls.map(([c,k])=>[c,c,k,c60[c]||0])].map(([c,t,k,a])=>`<button type="button" data-c="${E(c)}" aria-pressed="${c==cur}" title="全公會 ${k} 人，60 級 ${a} 人">${E(t)}<span class="sub"> ${grp=='hi'?a:k-a}</span></button>`).join('')};
+drawCb();
+$('cb').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fc').value=b.dataset.c;fillSpec();reset();drawStats()});
+drawStats();
+$('nt').innerHTML=D.notes.map(x=>`<li>${E(x)}</li>`).join('');
+const secs=[...document.querySelectorAll('main section')];const links=[...document.querySelectorAll('nav a')];
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')=='#'+e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+{const rb=document.getElementById('rulesbox'),ra=document.querySelector('nav a[href="#rules"]');if(rb&&ra)ra.addEventListener('click',()=>{rb.open=true});if(rb&&location.hash=='#rules')rb.open=true;}
+}
+</script></body></html>

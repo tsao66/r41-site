@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>入會申請（管理員）｜羅斯福路四段一號</title>
+<link rel="icon" type="image/png" href="guild-icon.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#14110d;color:#eadfc8;font:16px/1.7 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+.w{max-width:900px;margin:auto;padding:20px 16px 60px}a{color:#f2b632}
+h1{font:900 28px/1.2 "Noto Serif TC",serif;color:#f2b632;margin:8px 0 6px}.hint{color:#c8b896;font-size:14px;margin:4px 0}
+.card{background:#1f1a14;border:1px solid #3a3024;border-radius:8px;padding:14px 16px;margin-top:12px}
+.card.dn{opacity:.55}.card h3{margin:0;font-size:18px;color:#fff}.card h3 span{font-size:14px;color:#c8b896;font-weight:400;margin-left:.6em}
+.card p{margin:4px 0;white-space:pre-wrap;word-break:break-word}.meta{color:#c8b896;font-size:13px}
+input[type=password]{background:#14110d;color:#eadfc8;border:1px solid #5a4a30;border-radius:6px;padding:8px 10px;font:inherit;width:min(100%,260px)}
+button{font:inherit;font-size:15px;background:#2a2219;color:#eadfc8;border:1px solid #5a4a30;border-radius:6px;padding:5px 11px;cursor:pointer;margin:6px 4px 0 0}
+button:hover{border-color:#f2b632}button.pri{background:#f2b632;color:#3a2a10;border-color:#f2b632;font-weight:700}button.dan{border-color:#a04a40;color:#f0a49a}
+.tabs button.on{background:#f2b632;color:#3a2a10;border-color:#f2b632}
+#msg{min-height:1.4em;font-weight:600}#msg.err{color:#f0a49a}.hide{display:none!important}
+</style></head><body><div class="w">
+<p><a href="join.html">← 加入公會頁</a>　<a href="index.html">首頁</a></p>
+<h1>入會申請</h1>
+<div class="card" id="login"><p><b>管理密碼</b>（跟留言板的管理密碼一樣）</p>
+<input type="password" id="pw" autocomplete="current-password"> <button class="pri" id="go">查看申請</button><p id="lmsg" class="hint"></p></div>
+<div id="main" class="hide">
+<p class="tabs"><button data-f="0" class="on">待處理</button><button data-f="1">已處理</button><button data-f="all">全部</button>　<button id="rf">重新整理</button> <button id="out">登出</button></p>
+<p id="msg"></p><div id="list"></div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);let pw=sessionStorage.getItem('r41adm')||'';let all=[],flt='0';
+async function api(p,o={}){o.headers=Object.assign({'content-type':'application/json','x-admin-password':pw},o.headers||{});const r=await fetch(p,o);let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.error||('錯誤 '+r.status));return j}
+async function login(){pw=$('pw').value||pw;$('lmsg').textContent='檢查中…';try{await api('/api/admin',{method:'POST'});sessionStorage.setItem('r41adm',pw);$('login').classList.add('hide');$('main').classList.remove('hide');load()}catch(e){$('lmsg').textContent=e.message;sessionStorage.removeItem('r41adm')}}
+async function load(){const m=$('msg');m.className='';m.textContent='載入中…';try{all=(await api('/api/join')).requests;m.textContent='';draw()}catch(e){m.className='err';m.textContent=e.message}}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function draw(){const L=$('list');L.innerHTML='';const rows=all.filter(r=>flt==='all'||String(r.done)===flt);
+if(!rows.length){L.append(el('p','hint','沒有申請。'));return}
+for(const r of rows){const c=el('div','card'+(r.done?' dn':''));const h=el('h3',null,r.name);h.append(el('span',null,r.cls+'・'+r.level+' 級'));c.append(h);
+if(r.discord)c.append(el('p',null,'Discord：'+r.discord));if(r.note)c.append(el('p',null,r.note));
+c.append(el('p','meta',new Date(r.created_at*1000).toLocaleString('zh-TW')+(r.done?'　已處理':'')));
+const b1=el('button',null,r.done?'改回待處理':'標記已處理');b1.onclick=()=>act(r.id,'PATCH',{done:r.done?0:1});
+const b2=el('button','dan','刪除');b2.onclick=()=>{if(confirm('刪除「'+r.name+'」的申請？刪了就救不回來。'))act(r.id,'DELETE')};c.append(b1,b2);L.append(c)}}
+async function act(id,method,body){try{await api('/api/join/'+id,{method,body:body?JSON.stringify(body):undefined});load()}catch(e){$('msg').className='err';$('msg').textContent=e.message}}
+document.querySelectorAll('.tabs [data-f]').forEach(b=>b.onclick=()=>{flt=b.dataset.f;document.querySelectorAll('.tabs [data-f]').forEach(x=>x.classList.toggle('on',x===b));draw()});
+$('rf').onclick=load;$('out').onclick=()=>{sessionStorage.removeItem('r41adm');location.reload()};
+$('go').onclick=login;$('pw').onkeydown=e=>{if(e.key==='Enter')login()};if(pw)login();
+</script>
+</body></html>

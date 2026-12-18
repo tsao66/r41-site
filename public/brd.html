@@ -1,0 +1,124 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>黑石深淵全解教學｜永恆</title>
+<style>
+:root{--bg:#11151c;--panel:#181e28;--line:#2c3645;--ink:#e6e9ee;--dim:#a3adbb;--gold:#e8bf63;--ac:#8cc7ea;--al:#5c9be6;--ho:#e06058;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC","Microsoft JhengHei","PingFang TC",sans-serif}
+main,.top{max-width:1040px;margin:auto;padding:0 20px}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.2;color:var(--gold)}h1+p{color:var(--dim);margin-top:10px}
+h2{font-size:clamp(26px,4.5vw,36px);line-height:1.3}h3{font-size:20px;line-height:1.45;color:var(--gold);margin-top:22px}
+strong{color:var(--gold)}em{font-style:normal;color:var(--dim)}a{color:var(--ac)}:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.top{padding-top:56px;padding-bottom:32px}.back{margin-bottom:10px;font-size:16px}.back a{text-decoration:none}
+nav{position:sticky;top:0;z-index:5;background:#0c1016;border-block:1px solid var(--line)}
+nav div{max-width:1040px;margin:auto;padding:0 12px;display:flex;overflow-x:auto}
+nav a{white-space:nowrap;padding:11px 12px;color:var(--ink);text-decoration:none;font-size:16px}nav a:hover{color:var(--gold)}
+.sec{padding:48px 0 20px;border-top:1px solid var(--line)}.sec:first-child{border-top:0}.where{color:var(--ac);font-size:16px}.lead{margin-top:10px;max-width:44em}
+.box{background:var(--panel);border-radius:8px;padding:20px 24px;margin-top:20px}
+.list li{position:relative;padding:6px 0 6px 20px}.list li:before{content:"";position:absolute;left:2px;top:17px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+ol.q{counter-reset:n;margin-top:16px}ol.q>li{counter-increment:n;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line)}ol.q>li:before{content:counter(n);position:absolute;left:0;top:16px;width:30px;height:30px;border-radius:50%;background:var(--c,var(--gold));color:#10141a;font-weight:700;text-align:center;line-height:30px;font-size:15px}
+ol.q>li.z:before{content:"0"}ol.q b{color:var(--gold)}.al{--c:var(--al)}.ho{--c:var(--ho)}
+.en{color:var(--dim);font-size:.85em}.tag{display:inline-block;font-size:14px;border-radius:4px;padding:0 8px;margin-left:6px;border:1px solid var(--dim);color:var(--dim);vertical-align:2px}.tag.g{border-color:var(--gold);color:var(--gold)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.facts li{border:1px solid var(--gold);color:var(--gold);border-radius:4px;padding:3px 12px;font-size:16px}
+.wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;margin-top:16px;font-size:16px;line-height:1.55}th,td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--line)}thead th{color:var(--dim);font-weight:400;font-size:15px;white-space:nowrap}td:first-child{white-space:nowrap;color:var(--dim)}td b{color:var(--ink)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 56px;color:var(--dim);font-size:15px}footer p+p{margin-top:8px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.box{padding:16px}}
+@media print{nav{display:none}}
+</style></head><body>
+<header class="top"><p class="back"><a href="index.html">← 回公會首頁</a></p><h1>黑石深淵全解教學</h1><p>Blackrock Depths · 5 人副本 · 52～60 級 · 永恆版 · 2026-12-17 整理</p></header>
+<nav aria-label="章節"><div><a href="#start">先看這段</a><a href="#route">全清路線</a><a href="#keys">鑰匙與機關</a><a href="#boss">首領一覽</a><a href="#quests">任務</a><a href="#loot">值得刷的掉落</a><a href="drakefire.html">龍火護符 →</a></div></nav>
+<main>
+<section class="sec" id="start"><p class="where">先看這段</p><h2>出發前要知道的事</h2><div class="box"><ul class="list">
+<li><strong>等級 52～60。</strong>全清約 20 隻首領，第一次走要好幾個小時，可以分兩三趟（下層一趟、上層一趟）。</li>
+<li><strong>永恆的首領打法沒改。</strong>12/10、12/11、12/15、12/16 的熱修正都沒有動到黑石深淵；攻略網站也說打法沿用經典版。</li>
+<li><strong>永恆的不同：</strong>野蠻角鬥士套裝（競技場掉）有新的套裝效果：2 件降低被恐懼的機率 8%，4 件命中時有機率讓攻擊速度提高 5%（10 秒）。另外多了幾件永恆新裝備，例如維雷克的忠誠裹腕、釀酒師睡帽。</li>
+<li><strong>熔火之心目前不在永恆</strong>，所以副本裡的熔火之心傳送門和入場任務「熔火之心的傳送門」先不用做。</li>
+<li><strong>聯盟的龍火護符任務有 4 步在這裡</strong>（溫德索爾元帥那段），排團時順便做，見<a href="drakefire.html">龍火護符</a>。</li>
+<li><strong>先拿影爐鑰匙</strong>：之後走上層可以直接開門抄近路，見<a href="#keys">鑰匙與機關</a>。</li>
+</ul></div></section>
+
+<section class="sec" id="route"><p class="where">建議順序</p><h2>全清路線</h2>
+<p class="lead">黑石山從灼熱峽谷或燃燒平原都進得去。沿中間的鐵鍊往下走到熔岩上方的平台，經過碾磨採石場，副本入口在石工區。</p>
+<ol class="q">
+<li><b>監獄區</b>：進門直走是牢房，右轉打<b>審訊官格斯塔恩</b>，他掉監獄牢房鑰匙。牢房裡有卡蘭（聯盟）、哥沙克（部落）、溫德索爾（聯盟龍火護符任務）。附近還有<b>洛考爾</b>、<b>馴犬者格雷布瑪爾</b>。</li>
+<li><b>秩序競技場</b>：走進場中央會關門，先打兩波小怪，最後隨機出一隻首領，打完門才會開。</li>
+<li><b>索瑞森神殿一帶</b>：<b>控火師羅格雷恩</b>（稀有）；神殿裡的弗蘭克羅恩雕像是做影爐鑰匙的地方。</li>
+<li><b>黑色寶庫</b>：<b>典獄官斯迪爾基斯</b>和<b>維雷克</b>一起打；有古物寶庫鑰匙可以開寶庫叫出衛兵杜格瑞普。</li>
+<li><b>黑鐵砧一帶</b>：<b>弗諾斯·達克維爾</b>（掉鐵膽之錘）、<b>伊森迪奧斯</b>（黑鐵砧旁邊，帶火抗）。</li>
+<li><b>熔火橋</b>：<b>貝爾加</b>；橋上的黑熔爐可以熔煉黑鐵礦。</li>
+<li><b>西駐軍、製造廠</b>：<b>安格弗將軍</b>、<b>傀儡統帥阿格曼奇</b>。</li>
+<li><b>黑鐵酒吧</b>：<b>霍爾雷·黑鬚</b>、<b>雷布里·斯庫比格特</b>、<b>普拉格</b>、<b>法拉克斯</b>（酒吧事件見下面）。法拉克斯打完，後門通往上層城市。</li>
+<li><b>上層城市</b>：<b>弗萊拉斯大使</b> → 召喚者之墓的<b>七賢</b> → 講學廳點火盆 → <b>瑪格姆斯</b> → 王座廳的<b>茉艾拉·銅鬚公主</b>和<b>達格蘭‧索瑞森大帝</b>。</li>
+</ol>
+<p class="lead">只想打大帝或刷正義之手，有影爐鑰匙的話可以從東駐軍的門直接進上層城市，不用繞下層。</p></section>
+
+<section class="sec" id="keys"><p class="where">鑰匙與機關</p><h2>五個一定要懂的東西</h2>
+<h3>影爐鑰匙（黑鐵的遺產）</h3><p class="lead">黑石山半路的小屋裡有<b>弗蘭克羅恩·鑄鐵</b>的鬼魂，要先死掉變靈魂才能跟他對話接任務。進副本殺<b>弗諾斯·達克維爾</b>拿「鐵膽之錘」，放到索瑞森神殿的弗蘭克羅恩雕像上，就拿到影爐鑰匙。可以開影爐城的門和通往上層城市的捷徑。沒鑰匙的話，盜賊開鎖 250 也能開。</p>
+<h3>監獄牢房鑰匙</h3><p class="lead">審訊官格斯塔恩掉（約一半機率），開牢房救卡蘭、哥沙克、溫德索爾都要用。</p>
+<h3>黑鐵酒吧事件（放出法拉克斯）</h3><p class="lead">向<b>普拉格</b>買 6 杯黑鐵酒杯，每次 2 杯交給<b>羅克諾特下士</b>。他喝醉後會去敲架上的大酒桶，最後一桶的瓶塞飛出去撞壞後門，<b>法拉克斯</b>就會活過來。打破酒吧左側倉庫的 3 個酒桶會叫出<b>霍爾雷·黑鬚</b>。<strong>不要攻擊或偷普拉格</strong>，整間酒吧會變敵對。</p>
+<h3>講學廳火盆（開瑪格姆斯的門）</h3><p class="lead">殺影爐火焰守衛會掉火炬（5 分鐘內有效，建議改自由拾取），拿去點東北、東南兩個火盆。兩個火盆旁各有一隻不會重生的精英火元素，先殺。兩邊都點亮，瑪格姆斯的門就開，講學廳也不再刷怪。</p>
+<h3>古物寶庫與七賢</h3><p class="lead">小怪掉古物寶庫鑰匙，黑色寶庫有 12 個寶庫，全開會出現衛兵杜格瑞普。七賢在召喚者之墓，跟杜姆雷爾對話開打，七隻鬼魂一隻一隻上，坦要馬上接；打完開寶箱。</p></section>
+
+<section class="sec" id="boss"><p class="where">照路線順序</p><h2>首領一覽</h2>
+<div class="wrap"><table><thead><tr><th>#</th><th>首領</th><th>打法重點</th><th>值得注意的掉落</th></tr></thead><tbody>
+<tr><td>1</td><td><b>審訊官格斯塔恩</b></td><td>先清小怪防心靈尖嘯；驅散暗言術：痛，打斷法力燃燒</td><td>監獄牢房鑰匙、黑霧斗篷、奴役之球</td></tr>
+<tr><td>2</td><td><b>洛考爾</b></td><td>會巡邏，小心連怪；驅散烈焰震擊</td><td>兇暴塑像（德魯伊神像）、土渣護肩</td></tr>
+<tr><td>3</td><td><b>馴犬者格雷布瑪爾</b></td><td>先清兩群獵犬再拉</td><td>鐵索脛甲、靈法斗篷</td></tr>
+<tr><td>4</td><td><b>秩序競技場</b></td><td>隨機一隻：修行者高羅什、格里茲爾、剜眼者（反魔法護罩，法系難打）、破壞者奧科索爾、阿努希爾、爬行者赫杜姆（帶解毒）</td><td>野蠻角鬥士套裝各部位</td></tr>
+<tr><td>5</td><td><b>控火師羅格雷恩</b></td><td>稀有；先打掉灼熱圖騰</td><td>烈焰行者長袍、引火手杖</td></tr>
+<tr><td>6</td><td><b>典獄官斯迪爾基斯、維雷克</b></td><td>兩隻一起，斯迪爾基斯是冰法</td><td>維雷克的鐐銬、仲裁者之刃</td></tr>
+<tr><td>7</td><td><b>弗諾斯·達克維爾</b></td><td>坦會吃很痛的聖擊；打斷他的聖光術</td><td>鐵膽之錘（任務）、大石匠的眼鏡</td></tr>
+<tr><td>8</td><td><b>伊森迪奧斯</b></td><td>帶火抗；別背對坑洞，會被擊飛</td><td>護腕類</td></tr>
+<tr><td>9</td><td><b>貝爾加</b></td><td>坦很吃傷害，小怪快點清</td><td>熔岩之力、燃心腰帶、燃石戰錘</td></tr>
+<tr><td>10</td><td><b>安格弗將軍</b></td><td>約 30% 血叫援軍，注意樓梯方向</td><td>意志之力、安格弗的劍、戰爭護腿</td></tr>
+<tr><td>11</td><td><b>傀儡統帥阿格曼奇</b></td><td>先殺兩隻傀儡；連鎖閃電時散開，驅散閃電盾</td><td>阿格曼奇之戒、復甦之風</td></tr>
+<tr><td>12</td><td><b>霍爾雷·黑鬚</b></td><td>打破倉庫 3 個酒桶出現，先處理小怪</td><td>怒氣眼罩、煤工長靴</td></tr>
+<tr><td>13</td><td><b>雷布里·斯庫比格特</b></td><td>對話就開打，旁邊酒客會一起上</td><td>任務用的頭顱</td></tr>
+<tr><td>14</td><td><b>普拉格</b></td><td>不做任務不要打，整間酒吧會變敵對</td><td>普拉格的外套</td></tr>
+<tr><td>15</td><td><b>法拉克斯</b></td><td>小心火球齊射；坦靠牆防擊飛</td><td>傀儡合身肩鎧、法拉克斯之拳手</td></tr>
+<tr><td>16</td><td><b>弗萊拉斯大使</b></td><td>小火元素會強化他，出來就殺</td><td>博學墜飾、烈焰之怒、熔岩之拳</td></tr>
+<tr><td>17</td><td><b>七賢</b></td><td>七隻鬼魂輪流上，坦馬上接</td><td>七賢寶箱：恩賜之錘、幽靈面罩、永恆守護者腿鎧</td></tr>
+<tr><td>18</td><td><b>瑪格姆斯</b></td><td>坦站位避開噴火雕像的火線；小心戰爭踐踏</td><td>石顱頭盔、真理聖契、怒氣圖騰</td></tr>
+<tr><td>19</td><td><b>茉艾拉·銅鬚公主</b></td><td>會補自己和大帝，一定要打斷；做任務要讓她活著</td><td>迅捷長靴等</td></tr>
+<tr><td>20</td><td><b>達格蘭‧索瑞森大帝</b></td><td>先清空房間；索瑞森之手會擊暈坦，火焰化身時放風箏</td><td>正義之手、鐵敵之錘（極低機率）、帝王寶石</td></tr>
+</tbody></table></div>
+<p class="lead">其他：無敵的潘佐爾（稀有，會反射法術）、衛兵杜格瑞普（開完 12 個寶庫才出現）、征服者派隆（副本門外的精英，任務要殺）。七賢是杜姆雷爾、多普雷爾、格魯雷爾、黑特雷爾、安格雷爾、瓦勒雷爾、西斯雷爾。</p></section>
+
+<section class="sec" id="quests"><p class="where">邊打邊做</p><h2>任務</h2>
+<div class="two"><div class="box al"><h3 style="margin-top:0;color:var(--al)">聯盟</h3><ul class="list">
+<li><b>卡蘭的故事 → 王國的命運 → 語出驚人的公主</b>：鐵爐堡皇家歷史學家阿克瑟努斯起頭（索瑞森廢墟、貴族之戒），在牢房跟卡蘭對話，殺大帝、救出公主，回鐵爐堡找麥格尼。</li>
+<li><b>伊森迪奧斯！</b>：燃燒平原摩根的崗哨加琳達給，先殺征服者派隆，再殺伊森迪奧斯。</li>
+<li><b>溫德索爾元帥 → 衝破牢籠！</b>：龍火護符任務線，見<a href="drakefire.html">龍火護符</a>。</li>
+<li><b>霍爾雷·黑鬚</b>：找出遺失的雷酒秘方，交給卡拉諾斯的拉格納·雷酒。</li>
+<li><b>山脈之心</b>：燃燒平原麥克斯沃特·尤柏格林給，開完黑色寶庫、殺衛兵杜格瑞普。</li>
+</ul></div>
+<div class="box ho"><h3 style="margin-top:0;color:var(--ho)">部落</h3><ul class="list">
+<li><b>不和諧的烈焰 → 不和諧的火焰</b>：卡加斯桑德哈特給，先殺征服者派隆，再殺伊森迪奧斯。</li>
+<li><b>指揮官哥沙克 → 出了什麼事？ → 拯救公主</b>：在牢房保護哥沙克守住一波，最後殺大帝、救公主，回報索爾。</li>
+<li><b>行動：殺死安格弗將軍</b>：回報軍官高圖斯。</li>
+<li><b>機器的崛起</b>：塞朵拉·穆瓦丹尼給，最後要殺阿格曼奇。</li>
+<li><b>遺失的雷酒秘方</b>：交給卡加斯的薇薇安·拉格雷。</li>
+</ul></div></div>
+<div class="box"><h3 style="margin-top:0">兩邊都能接</h3><ul class="list">
+<li><b>黑鐵的遺產</b>：做影爐鑰匙（見上面）。</li>
+<li><b>雷布里·斯庫比格特</b>：燃燒平原尤卡·斯庫比格特給，交回雷布里的頭顱。</li>
+<li><b>烈焰精華</b>：燃燒平原塞勒斯·薩雷芬圖斯給，用特殊黑龍皮在貝爾加身上取得。</li>
+<li><b>愛情藥水</b>：酒吧裡的娜瑪拉小姐給，交 4 份格羅姆之血、10 塊巨型銀礦和一瓶水。</li>
+<li><b>鬼魂之杯</b>：七賢之一格魯雷爾給，交 20 個金錠、10 個真銀錠、2 個紅寶石，學會熔煉黑鐵（採礦用）。</li>
+</ul></div></section>
+
+<section class="sec" id="loot"><p class="where">值得刷</p><h2>值得刷的掉落</h2><div class="box"><ul class="list">
+<li><strong>正義之手</strong>（大帝）：物理職業的畢業飾品之一。</li>
+<li><strong>鐵敵之錘</strong>（大帝）：機率極低，看運氣。</li>
+<li><strong>野蠻角鬥士套裝</strong>（競技場）：永恆有新的套裝效果，近戰值得湊 2～4 件。</li>
+<li><strong>恩賜之錘</strong>（七賢寶箱）：治療用單手錘。</li>
+<li><strong>兇暴塑像</strong>（洛考爾，約 22%）：德魯伊神像，熊坦可以考慮。</li>
+<li><strong>博學墜飾</strong>（弗萊拉斯大使）：法系項鍊。</li>
+<li>瑟銀兄弟會的<b>羅克圖斯·暗契</b>在酒吧裡，聲望友善後賣黑鐵和火抗設計圖。</li>
+</ul></div>
+<p class="lead">想靠黑石深淵賺錢，看<a href="gold.html">賺G攻略</a>。</p></section>
+
+<footer><p>資料來源：<a href="https://foreverchanges.pro/zh-tw/dungeons/blackrock-depths">ForeverChanges</a>（永恆改動、掉落、套裝效果）、<a href="https://www.warcrafttavern.com/forever/guides/blackrock-depths/">Warcraft Tavern</a>、<a href="https://www.icy-veins.com/wow-forever/blackrock-depths-guide">Icy Veins</a>、Wowhead 永恆繁中頁（首領、NPC、任務名稱）、阿莫比台服掉落資料。2026-12-17 整理，用自己的話改寫。</p>
+<p>首領、NPC、任務名稱是遊戲內台服名稱。區域名稱（監獄區、黑鐵酒吧、講學廳、影爐城、製造廠、黑色寶庫、熔火橋、召喚者之墓、王座廳等）和技能名稱沒有查到永恆台服資料，是常見譯名，遊戲內可能略有不同。</p><p><a href="index.html">← 回公會首頁</a>　<a href="guides.html">團本攻略總整理</a></p></footer>
+</main>
+</body></html>

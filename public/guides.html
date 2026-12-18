@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>永恆團本攻略</title>
+<link rel="icon" type="image/png" href="guild-icon.png">
+<meta name="claude:search" content="A World of Warcraft: Forever raid guide page for a guild: picked video and written guides with positioning for Onyxia's Lair, Barrow Deeps (10-man) and Hyjal Summit (20-man), what Forever changed, and the Alliance Drakefire Amulet attunement quest chain step by step. Dark stone and gold look matching the guild gear page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d2,#14110d);--pan:light-dark(#fbf6ea,#1f1a14);--ink:light-dark(#2a2016,#eadfc8);--mut:light-dark(#6d5d48,#a8987c);--line:light-dark(#d6c7a6,#3a3024);--gold:light-dark(#8a5a00,#f2b632);--lnk:light-dark(#005fbf,#7fb8ff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.2;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:900;color:#f2b632}
+h2{font-size:26px;margin:0 0 6px;color:var(--gold)}
+h3{font-size:18px;margin:18px 0 6px;color:var(--ink)}
+.w{max-width:960px;margin:0 auto;padding:0 16px}
+header{background:light-dark(#2a2016,#0c0a07);color:#eadfc8;padding:28px 0 22px;border-bottom:3px solid #b8860b}
+header p{margin:8px 0 0;color:#c8b896;max-width:70ch}
+.back{display:inline-block;margin-bottom:12px;color:#f2b632;text-decoration:none;font-weight:600}
+.back:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a:hover{color:var(--gold);border-color:var(--gold)}
+section{padding:26px 0 10px;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 10px}
+.note{background:var(--pan);border:1px solid var(--line);border-left:4px solid #b8860b;border-radius:6px;padding:10px 14px;margin:12px 0}
+.note ul{margin:4px 0;padding-inline-start:1.2em}
+ul.g{list-style:none;padding:0;margin:6px 0}
+ul.g li{padding:8px 0;border-top:1px solid var(--line)}
+ul.g li:first-child{border-top:0}
+ul.g a{color:var(--lnk);font-weight:600;text-decoration:none}
+ul.g a:hover{text-decoration:underline}
+.tag{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;margin-right:6px;vertical-align:1px;border:1px solid var(--line);color:var(--mut)}
+.tag.yt{border-color:#c4302b;color:light-dark(#b0201b,#ff6b66)}.tag.bh{border-color:#0d8fb5;color:light-dark(#0a6f8c,#5fd0f0)}.tag.nga{border-color:#a0522d;color:light-dark(#8a4520,#e8a070)}.tag.web{border-color:#5a8a2f;color:light-dark(#3f6a1d,#9fd36a)}
+.why{display:block;color:var(--mut);font-size:15px}
+ol.q{padding-inline-start:1.4em}ol.q li{margin:8px 0}ol.q b{color:var(--gold)}
+footer{color:var(--mut);font-size:14px;padding:22px 0 40px}
+</style></head><body>
+<header><div class="w">
+<a class="back" href="index.html">← 回公會首頁（裝備統計）</a>
+<h1>永恆團本攻略</h1>
+<p>《魔獸世界：永恆》12/10 開放的三個團本：奧妮克希亞巢穴（40人）、地深獸穴（10人）、海加爾山之巔（20人），以及黑龍前置任務「龍火護符」（聯盟）。每個團本挑 YouTube、巴哈姆特、NGA 和文字攻略各幾篇。2026-12-16 整理。</p>
+<p>剛到 60 級不知道要做什麼？看 <a href="lv60.html" style="color:#f2b632;font-weight:600">60 級之後做什麼</a>：每週任務、必做任務線、聲望和開團準備。</p>
+<p>想存金幣買坐騎、付團費？看 <a href="gold.html" style="color:#f2b632;font-weight:600">賺G攻略</a>：專業冷卻、採集、單刷、週常任務金和拍賣行。</p>
+</div></header>
+<nav><div class="w"><a href="#forever">永恆改動</a><a href="#ony">黑龍</a><a href="#bd">地深獸穴</a><a href="#hs">海加爾山之巔</a><a href="#amulet">龍火護符</a><a href="lv60.html">60 級之後做什麼 →</a><a href="gold.html">賺G攻略 →</a></div></nav>
+<main class="w">
+
+<section id="forever"><h2>先看：永恆跟經典版不一樣的地方</h2>
+<div class="note"><ul>
+<li>三個團本 12/10 開放，每週重置。熔火之心目前沒開。</li>
+<li>團本首領沒有傷害免疫，黑龍也吃火焰傷害，而且可以被嘲諷。</li>
+<li>暴雪 12/11、12/15、12/16 連續削弱地深獸穴和海加爾山之巔，並強化團本裝備。看攻略時請挑「削弱後」的版本。</li>
+<li>名稱對照：地深獸穴 = Barrow Deeps（老吳魔獸叫「墓穴深淵」、NGA 叫「深穴」）；海加爾山之巔 = Hyjal Summit（NGA 叫「海加尔峰／海加尔山」）。NGA 是國服簡體，永恆在國服叫「無限」。</li>
+</ul></div>
+</section>
+
+<section id="ony"><h2>奧妮克希亞巢穴（黑龍，40人）</h2>
+<p class="sub">需要「龍火護符」才能進場，任務流程在本頁最下面。</p>
+<p><b>圖文攻略：</b><a href="onyxia.html">奧妮克希亞（黑龍公主）攻略（永恆版，含站位圖）</a></p>
+<div class="note"><b>永恆版 4 個改動</b>（Whiter 影片說明）
+<ul><li>火球術傷害高很多。</li><li>二階段多兩隻新的巢穴守衛。</li><li>每場一定有深呼吸。</li><li>恐懼後的岩漿噴發傷害更高，火抗比以前更重要。</li></ul></div>
+<ul class="g">
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=Y7l9BbOy3z4" target="_blank" rel="noopener">Whiter：Onyxia's Lair 永恆版 4 個改動</a><span class="why">英文，9 分鐘，各階段打法＋自己的擊殺畫面，一次看懂跟經典版的差別。</span></li>
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=LNr--9u93Iw" target="_blank" rel="noopener">JX先玩再说：黑龍公主 打法攻略＋擊殺實錄</a><span class="why">中文，30 分鐘，用戰術板講站位。</span></li>
+<li><span class="tag web">文字</span><a href="https://www.warcrafttavern.com/forever/guides/onyxias-lair/" target="_blank" rel="noopener">Warcraft Tavern：Onyxia's Lair Raid Guide（永恆）</a><span class="why">英文，一、三階段的坦補站位圖，二階段四條深呼吸路線圖。</span></li>
+<li><span class="tag bh">巴哈</span><a href="https://forum.gamer.com.tw/C.php?bsn=5219&amp;snA=682025" target="_blank" rel="noopener">【攻略】奧妮克希亞巢穴攻略（新手向 老手複習）</a><span class="why">繁中，三階段站位和分工講得清楚，但寫的是通用打法，沒提永恆的改動。</span></li>
+</ul>
+</section>
+
+<section id="bd"><h2>地深獸穴（10人）</h2>
+<p class="sub">目前只開前 5 隻首領，後 4 隻在門後，要守望者聲望換胸針才能進。</p>
+<p><b>圖文攻略：</b><a href="barrow-deeps.html">地深獸穴五王攻略（削弱後，含站位圖）</a></p>
+<ul class="g">
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=JC3Mce7nZbc" target="_blank" rel="noopener">JX先玩再说：地深獸穴 10人本 前五王技能與應對</a><span class="why">中文，11 分鐘，用技能卡逐王講雪人冰霜層數、熊怪四圖騰、雙蜘蛛分工等。開放當晚錄的，還沒反映之後的削弱。</span></li>
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=rjgiGq1GTy8" target="_blank" rel="noopener">Skook：Barrow Deeps 5 隻首領（削弱後）</a><span class="why">英文，15 分鐘，觀看最多（約 16 萬），削弱後版本。</span></li>
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=7YrAxnKtcK4" target="_blank" rel="noopener">老吳魔獸：墓穴深淵 其餘四王一次講完</a><span class="why">台灣頻道，繁中，「照抄版」打法：圖騰順序、水晶換場、蜘蛛減速。</span></li>
+<li><span class="tag nga">NGA</span><a href="https://bbs.nga.cn/read.php?tid=48076401" target="_blank" rel="noopener">[攻略] 10人本深穴1-5號攻略及團本注意事項</a><span class="why">簡中，逐王文字打法，版上推薦主題。</span></li>
+</ul>
+</section>
+
+<section id="hs"><h2>海加爾山之巔（20人，13 隻首領）</h2>
+<p class="sub">先打門神班達拉爾，之後三條路線（左、中、南）順序自選，最後打樹頂首領。</p>
+<p><b>圖文攻略：</b><a href="hyjal.html">海加爾峰 13 王攻略（削弱後，含站位圖）</a></p>
+<ul class="g">
+<li><span class="tag bh">巴哈</span><a href="https://forum.gamer.com.tw/C.php?bsn=5219&amp;snA=682187" target="_blank" rel="noopener">【攻略】20人本海加爾山之巔 BOSS技能整理及打法分享（進度 7/13）</a><span class="why">繁中，台服公會實戰，逐王技能＋打法＋坦克帶位（班達拉爾、老暮潛伏者、加拉里斯、卡斯里斯、腐朽古樹、迷時軍團、希爾維斯翠絲），最推薦。</span></li>
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=SjNiopM-cUA" target="_blank" rel="noopener">Skook：Hyjal Summit 13 隻首領（削弱後）</a><span class="why">英文，28 分鐘，最新最完整。</span></li>
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=sWB_iyDIBAc" target="_blank" rel="noopener">Whiter：Hyjal Summit 全首領解說</a><span class="why">英文，14 分鐘看完全部首領。</span></li>
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=KUOVtNSXdhs" target="_blank" rel="noopener">老吳魔獸：班達拉爾照抄版</a><span class="why">繁中，第一王：正面別站人、天怒跑開、樹人拉來順劈。</span></li>
+<li><span class="tag yt">YouTube</span><a href="https://www.youtube.com/watch?v=_GLJP8w5R0w" target="_blank" rel="noopener">JX先玩再说：二王老幽潛者</a><span class="why">中文，戰術板講主坦和副坦站位，適合熊坦。這頻道一王一集。</span></li>
+<li><span class="tag nga">NGA</span><a href="https://bbs.nga.cn/read.php?tid=48103560" target="_blank" rel="noopener">[副本攻略] 海加爾山固定團團長向實戰攻略（更新至 12 號縛夢者）</a><span class="why">簡中，團長視角，進度最多。</span></li>
+<li><span class="tag nga">NGA</span><a href="https://bbs.nga.cn/read.php?tid=48088798" target="_blank" rel="noopener">[攻略] 海加爾山 1-10 號攻略，12/12 削弱後各 BOSS 細節</a><span class="why">簡中，削弱後的細節，跟深穴攻略同一作者。</span></li>
+<li><span class="tag nga">NGA</span><a href="https://bbs.nga.cn/read.php?tid=48095369" target="_blank" rel="noopener">[副本攻略] 海加爾山平民攻略完整版</a><span class="why">簡中，給裝備普通的團。</span></li>
+</ul>
+</section>
+
+<section id="amulet"><h2>龍火護符（黑龍前置任務，聯盟）</h2>
+<p class="sub">永恆的流程跟經典版一樣（暴雪公告）。48 級可接，要打黑石深淵和黑石塔上層，需要組隊。任務名附英文，台服譯名可能略有不同。</p>
+<ol class="q">
+<li><b>龍族的威脅（Dragonkin Menace）</b>：燃燒平原「摩根的崗哨」找海倫蒂斯（Helendis Riverhorn）接。到燃燒平原東北的恐翼小徑殺黑龍幼崽 15、黑龍人 10、黑龍族 4、黑龍 1，回報。多數是精英怪，建議組隊。</li>
+<li><b>真正的主人（The True Masters）</b>：赤脊山湖畔鎮找所羅門法官拿信 → 暴風城要塞跟伯瓦爾、普瑞斯托女士、再伯瓦爾對話 → 回所羅門 → 摩根的崗哨找馬克斯韋爾元帥 → 燃燒平原火焰峰找爛衣約翰（Ragged John）把對話聽完 → 回馬克斯韋爾。</li>
+<li><b>溫德索爾元帥（Marshal Windsor）</b>：黑石深淵，打審訊官格斯塔恩拿監獄鑰匙，在監獄區東南的牢房找到溫德索爾。</li>
+<li><b>被遺棄的希望（Abandoned Hope）</b>：回摩根的崗哨交給馬克斯韋爾。</li>
+<li><b>一張皺巴巴的紙條（A Crumpled Up Note）</b>：黑石深淵裡打怪掉落，交給溫德索爾。</li>
+<li><b>一線希望（A Shred of Hope）</b>：黑石深淵，打傀儡統帥阿格曼奇和安格弗將軍拿物品，交給溫德索爾。</li>
+<li><b>越獄！（Jail Break!）</b>：黑石深淵，護送溫德索爾出去（先把路上的怪清乾淨），回報馬克斯韋爾。</li>
+<li><b>暴風城的會合（Stormwind Rendezvous）</b>：暴風城英雄谷找侍從洛爾（Squire Rowe），叫出雷吉納德·溫德索爾。</li>
+<li><b>偉大的偽裝（The Great Masquerade）</b>：護送溫德索爾走進暴風城要塞，交給伯瓦爾。</li>
+<li><b>龍之眼（The Dragon's Eye）</b>：冬泉谷瑪索瑞爾上方找哈雷（Haleh），帶著龍之眼碎片進洞點符文。洞裡是 56–57 級精英龍類。</li>
+<li><b>龍火護符（Drakefire Amulet）</b>：黑石塔上層打達基薩斯將軍，拿「黑龍勇士之血」，回冬泉谷交給哈雷，拿到龍火護符。</li>
+</ol>
+<ul class="g">
+<li><span class="tag web">文字</span><a href="https://www.warcrafttavern.com/forever/guides/onyxias-lair-attunement-alliance/" target="_blank" rel="noopener">Warcraft Tavern：Onyxia's Lair Attunement Guide – Alliance（永恆）</a><span class="why">英文，每一步都有 NPC 座標。</span></li>
+</ul>
+</section>
+</main>
+<footer class="w">資料來源：暴雪台灣官方公告、YouTube、巴哈姆特 WOW 板、NGA 魔獸世界：無限板、Warcraft Tavern。2026-12-16 整理。<br><a class="back" style="color:var(--gold)" href="index.html">← 回公會首頁</a></footer>
+</body></html>

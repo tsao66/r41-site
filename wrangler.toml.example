@@ -1,0 +1,13 @@
+# 複製成 wrangler.toml 後才給 wrangler 用（wrangler.toml 已列在 .gitignore）
+# 目前線上是 Direct Upload（Pages API 部署），沒有用 wrangler；這份只是本機測試範例。
+name = "roosevelt41"
+pages_build_output_dir = "public"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "r41-board"
+database_id = "<填入 D1 database id>"
+
+# ADMIN_PASSWORD 是 Secret：線上在 Cloudflare Pages > roosevelt41 > Settings > Variables and Secrets 設定，
+# 本機測試放在 .dev.vars（ADMIN_PASSWORD=...），不要寫進任何檔案再 commit。
