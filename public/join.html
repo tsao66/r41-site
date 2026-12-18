@@ -17,10 +17,24 @@ button:disabled{opacity:.6;cursor:default}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #msg{min-height:1.6em;margin-top:10px;font-weight:600}#msg.ok{color:#8fd08f}#msg.err{color:#f0a49a}
 .done{text-align:center;padding:24px 8px}.done b{color:#f2b632;font-size:20px}
+.rules{background:#1f1a14;border:1px solid #f2b632;border-radius:8px;padding:14px 16px;margin-top:16px}
+.rules h2{font-size:18px;color:#f2b632;margin:0 0 6px}.rules p{margin:6px 0}.rules ul{margin:6px 0;padding-left:1.3em}.rules li{margin:3px 0}.rules .motto{font-weight:700;color:#fff}
+label.agree{display:flex;gap:8px;align-items:flex-start;font-weight:700;margin-top:16px;cursor:pointer}label.agree input{width:auto;margin-top:6px;accent-color:#f2b632}
 </style></head><body><div class="w">
 <p><a href="index.html">← 回首頁</a></p>
 <h1>加入公會</h1>
 <p class="hint">想加入「羅斯福路四段一號」？留下遊戲角色的資料，管理員看到後會在遊戲裡密你。</p>
+<div class="rules">
+<h2>入會說明與公會規定</h2>
+<p class="motto">開心玩遊戲，聊天不黃色</p>
+<p>我們是大型聊天公會，也是親子友善公會，男女都歡迎。公會管理嚴格、風氣良好，申請前請先看完下面的規定。</p>
+<ul>
+<li>限 45 級以上，不收分身。</li>
+<li>公會頻道嚴禁黃色言論、黃色諧音梗和低級玩笑。</li>
+<li>禁止「認真」討論政治。</li>
+<li>違反公會規定的人會直接移除，請欣然接受。</li>
+</ul>
+</div>
 <div class="card" id="box">
 <form id="f" autocomplete="off">
 <label for="name">角色名稱</label>
@@ -28,8 +42,8 @@ button:disabled{opacity:.6;cursor:default}
 <div class="row">
 <div><label for="cls">職業</label>
 <select id="cls" required><option value="">請選擇</option><option>戰士</option><option>聖騎士</option><option>獵人</option><option>盜賊</option><option>牧師</option><option>薩滿</option><option>法師</option><option>術士</option><option>德魯伊</option></select></div>
-<div><label for="level">等級</label>
-<input id="level" type="number" min="1" max="60" required inputmode="numeric" placeholder="1～60"></div>
+<div><label for="level">等級 <small>（限 45 級以上）</small></label>
+<input id="level" type="number" min="1" max="60" required inputmode="numeric" placeholder="45～60"></div>
 </div>
 <label for="discord">Discord 名稱 <small>（選填）</small></label>
 <input id="discord" maxlength="40" placeholder="方便管理員找你">
@@ -37,6 +51,7 @@ button:disabled{opacity:.6;cursor:default}
 <textarea id="note" maxlength="300"></textarea>
 <div class="hp" aria-hidden="true"><label for="website">網站</label><input id="website" tabindex="-1"></div>
 <p class="hint">只需要遊戲資料，請不要填電話、Email 或其他個人資料。申請內容只有管理員看得到。</p>
+<label class="agree"><input type="checkbox" id="agree" required><span>我已閱讀並同意遵守公會規定</span></label>
 <button id="go" type="submit">送出申請</button>
 <p id="msg"></p>
 </form>
@@ -46,7 +61,7 @@ button:disabled{opacity:.6;cursor:default}
 <script>
 const $=id=>document.getElementById(id);
 $('f').onsubmit=async e=>{e.preventDefault();const m=$('msg');m.className='';m.textContent='送出中…';$('go').disabled=true;
-try{const r=await fetch('/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('name').value,cls:$('cls').value,level:$('level').value,discord:$('discord').value,note:$('note').value,website:$('website').value})});
+try{const r=await fetch('/api/join',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:$('name').value,cls:$('cls').value,level:$('level').value,discord:$('discord').value,note:$('note').value,agree:$('agree').checked,website:$('website').value})});
 let j={};try{j=await r.json()}catch{}if(!r.ok)throw new Error(j.error||('錯誤 '+r.status));
 $('box').innerHTML='<div class="done"><b>申請送出了！</b><p>管理員看到後會在遊戲裡密你，記得常上線看看。</p><p><a href="index.html">回首頁</a></p></div>';}
 catch(err){m.className='err';m.textContent=err.message;$('go').disabled=false}};

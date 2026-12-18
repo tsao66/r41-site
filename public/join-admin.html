@@ -12,7 +12,7 @@ input[type=password]{background:#14110d;color:#eadfc8;border:1px solid #5a4a30;b
 button{font:inherit;font-size:15px;background:#2a2219;color:#eadfc8;border:1px solid #5a4a30;border-radius:6px;padding:5px 11px;cursor:pointer;margin:6px 4px 0 0}
 button:hover{border-color:#f2b632}button.pri{background:#f2b632;color:#3a2a10;border-color:#f2b632;font-weight:700}button.dan{border-color:#a04a40;color:#f0a49a}
 .tabs button.on{background:#f2b632;color:#3a2a10;border-color:#f2b632}
-#msg{min-height:1.4em;font-weight:600}#msg.err{color:#f0a49a}.hide{display:none!important}
+#msg{min-height:1.4em;font-weight:600}#msg.err{color:#f0a49a}.hide{display:none!important}.card p.ok{color:#8fd08f;font-size:14px}.card p.no{color:#f0a49a;font-size:14px}
 </style></head><body><div class="w">
 <p><a href="join.html">← 加入公會頁</a>　<a href="index.html">首頁</a></p>
 <h1>入會申請</h1>
@@ -31,6 +31,7 @@ function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 function draw(){const L=$('list');L.innerHTML='';const rows=all.filter(r=>flt==='all'||String(r.done)===flt);
 if(!rows.length){L.append(el('p','hint','沒有申請。'));return}
 for(const r of rows){const c=el('div','card'+(r.done?' dn':''));const h=el('h3',null,r.name);h.append(el('span',null,r.cls+'・'+r.level+' 級'));c.append(h);
+c.append(el('p',r.agreed?'ok':'no',r.agreed?'✔ 已同意公會規定':'未同意公會規定（舊申請）'));if(r.level<45)c.append(el('p','no','未滿 45 級'));
 if(r.discord)c.append(el('p',null,'Discord：'+r.discord));if(r.note)c.append(el('p',null,r.note));
 c.append(el('p','meta',new Date(r.created_at*1000).toLocaleString('zh-TW')+(r.done?'　已處理':'')));
 const b1=el('button',null,r.done?'改回待處理':'標記已處理');b1.onclick=()=>act(r.id,'PATCH',{done:r.done?0:1});
