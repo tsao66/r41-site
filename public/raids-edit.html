@@ -10,7 +10,7 @@ input[type=password],input[type=text]{background:#14110d;color:#eadfc8;border:1p
 button{font:inherit;font-size:15px;background:#2a2219;color:#eadfc8;border:1px solid #5a4a30;border-radius:6px;padding:6px 11px;cursor:pointer;margin:3px 2px}button:hover{border-color:#f2b632}
 button.pri{background:#f2b632;color:#3a2a10;border-color:#f2b632;font-weight:700}button.dan{border-color:#a04a40;color:#f0a49a}
 .bar{position:sticky;top:0;z-index:5;background:#14110d;border-bottom:1px solid #3a3024;padding:8px 0;display:flex;flex-wrap:wrap;align-items:center;gap:2px}
-.bar .sep{width:1px;height:26px;background:#3a3024;margin:0 6px}
+.bar .sep{width:1px;height:26px;background:#3a3024;margin:0 6px}.bar .fl{color:#c8b896;font-size:14px;margin:0 4px 0 2px}
 .sw{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid #14110d;box-shadow:0 0 0 1px #5a4a30}
 input[type=color]{width:34px;height:30px;border:1px solid #5a4a30;border-radius:6px;background:#14110d;padding:2px;vertical-align:middle}
 #msg{min-height:1.6em;margin-top:8px;font-weight:600}#msg.ok{color:#8fd08f}#msg.err{color:#f0a49a}
@@ -38,13 +38,15 @@ input[type=color]{width:34px;height:30px;border:1px solid #5a4a30;border-radius:
 <button class="sw" data-col="#f2b632" style="background:#f2b632" title="金色"></button><button class="sw" data-col="#ffffff" style="background:#fff" title="白色"></button><button class="sw" data-col="#ff6b5e" style="background:#ff6b5e" title="紅色"></button><button class="sw" data-col="#7fd67f" style="background:#7fd67f" title="綠色"></button><button class="sw" data-col="#8cc7ea" style="background:#8cc7ea" title="藍色"></button><button class="sw" data-col="#c39bff" style="background:#c39bff" title="紫色"></button><button class="sw" data-col="#c8b896" style="background:#c8b896" title="淡灰"></button>
 <input type="color" id="cp" value="#f2b632" title="自選顏色">
 <span class="sep"></span>
+<span class="fl">字體大小</span><button data-fs="14" title="選字後按，變小（14px）" style="font-size:13px">小</button><button data-fs="" title="選字後按，回到正常大小">正常</button><button data-fs="20" title="選字後按，變大（20px）" style="font-size:17px">大</button><button data-fs="24" title="選字後按，變特大（24px）" style="font-size:19px;font-weight:700">特大</button>
+<span class="sep"></span>
 <button data-b="h3" title="大標題">大標題</button><button data-b="p" title="一般文字">一般文字</button><button data-c="insertUnorderedList">清單</button><button id="lnk">連結</button><button data-c="removeFormat" title="清除選取文字的顏色和粗體">清除格式</button>
 <span class="sep"></span>
 <button id="add">＋ 新增一團</button><button class="dan" id="del">刪除游標所在的團</button>
 <span class="sep"></span>
 <button id="mode">切換 HTML 原始碼</button>
 </div>
-<p class="hint">用法：直接在下面的框裡改字。要上色，先選字再按顏色。報名名單在清單最後一個名字後面按 Enter，就會多一行。也可以按「切換 HTML 原始碼」直接貼 HTML（script、iframe、onclick 這類會自動被拿掉）。</p>
+<p class="hint">用法：直接在下面的框裡改字。要上色，先選字再按顏色；要改字的大小，先選字再按「字體大小」的小、正常、大、特大。報名名單在清單最後一個名字後面按 Enter，就會多一行。也可以按「切換 HTML 原始碼」直接貼 HTML（script、iframe、onclick 這類會自動被拿掉）。</p>
 <div id="ed" class="rd" contenteditable="true" spellcheck="false"></div>
 <textarea id="src" class="hide" spellcheck="false"></textarea>
 <p><button class="pri" id="save">儲存並更新首頁</button> <button id="reload">放棄修改，重新載入</button> <button id="hb">以前的版本</button> <button id="out">登出</button></p>
@@ -69,6 +71,8 @@ function cmd(c,v){if(htmlMode)return msg('HTML 原始碼模式不能用工具列
 bar.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>cmd(b.dataset.c));
 bar.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>cmd('formatBlock',b.dataset.b));
 bar.querySelectorAll('[data-col]').forEach(b=>b.onclick=()=>cmd('foreColor',b.dataset.col));
+function fsz(px){if(htmlMode)return msg('HTML 原始碼模式不能用工具列，請先切回來','err');const ed=$('ed');ed.focus();const s=getSelection();if(!s.rangeCount||s.isCollapsed||!ed.contains(s.anchorNode))return msg('先選取要改大小的字，再按字體大小','err');document.execCommand('styleWithCSS',false,false);document.execCommand('fontSize',false,'7');ed.querySelectorAll('font[size="7"]').forEach(f=>{f.querySelectorAll('[style]').forEach(x=>{x.style.fontSize='';if(!x.getAttribute('style'))x.removeAttribute('style')});f.querySelectorAll('font[size]').forEach(x=>x.removeAttribute('size'));if(px){const sp=document.createElement('span');sp.style.fontSize=px+'px';while(f.firstChild)sp.appendChild(f.firstChild);f.replaceWith(sp)}else{f.replaceWith(...f.childNodes)}});ed.querySelectorAll('span:not([style]):not([class])').forEach(x=>x.replaceWith(...x.childNodes));msg('')}
+bar.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>fsz(b.dataset.fs));
 let savedRange=null;$('cp').onmousedown=()=>{const s=getSelection();savedRange=s.rangeCount?s.getRangeAt(0).cloneRange():null};
 $('cp').oninput=e=>{if(savedRange){const s=getSelection();s.removeAllRanges();s.addRange(savedRange)}cmd('foreColor',e.target.value)};
 $('lnk').onclick=()=>{const u=prompt('連結網址（https://… 或站內頁面，例如 guides.html）');if(u)cmd('createLink',u.trim())};
