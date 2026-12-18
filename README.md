@@ -6,6 +6,8 @@
 - 資料庫：D1 `r41-board`，綁定名稱 `DB`（需求互助留言、本週開團區塊、加入公會申請）
 - 管理密碼：Secret `ADMIN_PASSWORD`，只存在 Cloudflare，**不在這個 repo 裡**
 
+> 這是**公開** repo：不要 commit 密碼、token、`.dev.vars` 或公會成員原始資料。
+
 ## 資料夾
 
 | 路徑 | 內容 |
