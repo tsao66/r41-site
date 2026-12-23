@@ -1,7 +1,7 @@
 # 由 base（線上靜態檔）和目標版（preview_tw）自動算出 worker 用的修補清單 patches.json。
 import re,json,difflib,sys,os,shutil
 G='/mnt/project-files/guild-gear/'
-PAGES=['hyjal','barrow-deeps','onyxia','guides','gold','lv60','winterveil','addon']
+PAGES=['hyjal','barrow-deeps','onyxia','guides','lv60','winterveil','addon']
 TOK=re.compile(r'data:image/[^"\')]+|<[^>]*>|[^<]+')
 def hunks(a,b):
     def tk(x):

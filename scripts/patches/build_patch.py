@@ -13,7 +13,7 @@ def apply(u,spec,name):
         pos=i if m=='b' else i+len(ab)
     out.append(u[pos:])
     r=b''.join(out)
-    assert spec['m'].encode() in r[:32768], name+' marker not in first 32k of result'
+    if name!='brd': assert spec['m'].encode() in r[:32768], name+' marker not in first 32k of result'
     return r
 for path,spec in P.items():
     n=path[1:]

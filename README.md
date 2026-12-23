@@ -12,8 +12,8 @@
 
 | 路徑 | 內容 |
 |---|---|
-| `public/` | 線上部署 `d4476e33`（2026-12-23 10:20 TW）的完整快照，和 Cloudflare 上的檔案逐位元相同（插件 zip 除外，放在 r41-addon）。含 `_worker.js`、`_routes.json` |
-| `pages-final/` | 首頁和 8 個攻略頁「訪客實際看到」的版本（onyxia.html 已和 public/ 相同，線上直接用新檔）。線上這幾頁是較舊的檔案，由 `_worker.js` 即時套用修正（台灣用語、首頁區塊等）；這裡是套用後的整份 HTML，下次整理部署時可直接取代 `public/` 對應檔案 |
+| `public/` | 線上部署 `91e4afa6`（2026-12-23 14:55 TW）的完整快照，和 Cloudflare 上的檔案逐位元相同（插件 zip 除外，放在 r41-addon）。含 `_worker.js`、`_routes.json` |
+| `pages-final/` | 首頁和攻略頁「訪客實際看到」的版本（onyxia.html 已和 public/ 相同，線上直接用新檔）。線上這幾頁是較舊的檔案，由 `_worker.js` 即時套用修正（台灣用語、首頁區塊等）；這裡是套用後的整份 HTML，下次整理部署時可直接取代 `public/` 對應檔案 |
 | `schema.sql` | D1 資料表：posts、blocks、block_history、join_requests（含 agreed 欄位） |
 | `scripts/patches/` | 產生 `_worker.js` 內頁面修正（台灣用語替換等）的腳本與 patches.json |
 | `scripts/homepage/` | 產生首頁公會裝備統計的腳本與樣板。需要的公會成員原始資料（roster/gear）沒有放進 repo |
@@ -21,7 +21,9 @@
 
 ## 頁面
 
-首頁 `/`、`/board`（需求互助）、`/guides`、`/onyxia`、`/barrow-deeps`、`/hyjal`、`/winterveil`、`/gold`（賺G攻略）、`/lv60`、`/addon`、`/drakefire`（龍火護符）、`/brd`（黑石深淵）、`/dungeons`（副本任務影片專區）、`/raids-edit`（管理員編輯本週開團）、`/join`（加入公會，含入會說明與同意勾選）、`/join-admin`。
+首頁 `/`、`/board`（需求互助）、`/guides`、`/onyxia`、`/barrow-deeps`、`/hyjal`、`/winterveil`、`/lv60`、`/addon`、`/drakefire`（龍火護符）、`/brd`（黑石深淵）、`/dungeons`（副本任務影片專區）、`/raids-edit`（管理員編輯本週開團）、`/join`（加入公會，含入會說明與同意勾選）、`/join-admin`。
+
+已下架：`/gold`（賺G攻略，2026-12-23）。舊連結由 `_worker.js` 轉回首頁；內容留在 git 歷史（commit `b0105c7`）。
 
 ## 部署注意
 
