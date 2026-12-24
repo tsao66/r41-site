@@ -1,0 +1,13 @@
+// 音效全部用 WebAudio 現場合成（濾波雜訊），沒有取樣檔。音量壓低，不蓋過旁白。
+export class Sfx {
+  constructor(T) { this.ev = [[T.shotA, 'whoosh'], [T.shotA + 1.1, 'boom'], [T.shotB, 'whoosh'], [T.shotB + 1.1, 'boom'], [T.hatch, 'crack'], [T.hatch + .4, 'crack'], [T.novaHit, 'boom'], [T.inhale, 'inhale'], [T.breath, 'fire'], [T.breath1, 'fire1'], [T.sweep - .2, 'whoosh'], [T.hatch1, 'crack'], [T.knock, 'boom'], [T.wrongFire, 'fire1'], [T.hatch3, 'crack'], [T.hatch3 + .4, 'crack'], [T.roar - .3, 'roar'], [T.lava - .5, 'roar'], [T.lava + .4, 'fire1'], [T.dead + .5, 'boom']].sort((a, b) => a[0] - b[0]); this.i = 0; }
+  init() { if (this.c) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return; const c = this.c = new C(), n = c.sampleRate * 2, b = this.buf = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; this.g = c.createGain(); this.g.gain.value = 0; this.g.connect(c.destination);
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain(); s.buffer = b; s.loop = true; f.type = 'lowpass'; f.frequency.value = 160; g.gain.value = .25; l.frequency.value = .73; lg.gain.value = .16; l.connect(lg).connect(g.gain); s.connect(f).connect(g).connect(this.g); s.start(); l.start(); }
+  on() { if (this.c) { this.c.resume(); this.g.gain.setTargetAtTime(.32, this.c.currentTime, .2); } }
+  off() { if (this.c) this.g.gain.setTargetAtTime(0, this.c.currentTime, .06); }
+  seek(t) { this.i = this.ev.findIndex(e => e[0] > t); if (this.i < 0) this.i = this.ev.length; }
+  tick(t) { while (this.i < this.ev.length && this.ev[this.i][0] <= t) { if (t - this.ev[this.i][0] < .3) this.hit(this.ev[this.i][1]); this.i++; } if (t < .2) this.i = 0; }
+  hit(k) { if (!this.c) return; const c = this.c, n = c.currentTime, s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.buf; s.loop = true;
+    const [d, f0, f1, v, ty, at] = { whoosh: [1.1, 300, 1400, .5, 'bandpass', .5], boom: [.9, 900, 60, 1.1, 'lowpass', .02], crack: [.25, 2600, 1200, .5, 'bandpass', .01], inhale: [2.6, 300, 2200, .45, 'bandpass', 2.1], fire1: [2.1, 800, 380, 1.1, 'lowpass', .2], roar: [2.4, 420, 90, 2, 'lowpass', .35], fire: [4.6, 700, 380, 1.2, 'lowpass', .25] }[k];
+    f.type = ty; f.frequency.setValueAtTime(f0, n); f.frequency.exponentialRampToValueAtTime(f1, n + d); g.gain.setValueAtTime(.0001, n); g.gain.linearRampToValueAtTime(v, n + at); g.gain.exponentialRampToValueAtTime(.001, n + d); s.connect(f).connect(g).connect(this.g); s.start(n); s.stop(n + d + .1); }
+}
