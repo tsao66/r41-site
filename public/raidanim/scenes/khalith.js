@@ -1,4 +1,4 @@
-/* 卡利斯與阿瑞克斯。技能照 ForeverChanges（12/17）；一隻先死另一隻會狂暴，照 Jimmy 12/24 確認。繞圈半徑、蛛網位置是示意。 */
+/* 卡利斯與阿瑞克斯。技能照 ForeverChanges（12/17）；一隻先死另一隻會狂暴。繞圈半徑、蛛網位置是示意。 */
 (function (root) {
   const A = [46, 34], pol = RaidAnim.polar, arc = RaidAnim.arc, ids = ['T1', 'M1', 'M2', 'M3', 'H1', 'H2', 'R1', 'R2', 'R3', 'R4'];
   const s0 = { T1: pol(A, -90, 7.4), M1: pol(A, 35, 7), M2: pol(A, 90, 7), M3: pol(A, 145, 7), H1: pol(A, 190, 22), H2: pol(A, 350, 22), R1: pol(A, 35, 22), R2: pol(A, 72, 22), R3: pol(A, 108, 22), R4: pol(A, 145, 22) };
