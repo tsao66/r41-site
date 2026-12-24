@@ -8,7 +8,7 @@ import json, os
 
 CSS = ('.hf{background:var(--panel);border-left:3px solid var(--gold);border-radius:4px;'
        'padding:8px 12px;font-size:16px;margin-top:10px;max-width:46em}.hf b{color:var(--gold)}')
-BY = ''  # 2026-12-17 Jimmy：署名全部拿掉
+BY = ''  # 2026-12-17：署名全部拿掉
 SRC = ('<p>12/16 熱修正的數字取自暴雪官方 12/17 公告 '
        '<a href="https://worldofwarcraft.blizzard.com/en-us/news/24315281">WoW: Forever Hotfixes</a>，'
        '技能名稱沿用本頁的譯名，本頁沒有的保留英文。</p>')
@@ -103,7 +103,7 @@ onyxia = [
 ]
 
 guides = [
-    # 2026-12-23 Jimmy：賺G攻略下架，介紹那段和導覽連結都拿掉（/brd 最後一句直接寫在 patches.json）
+    # 2026-12-23：賺G攻略下架，介紹那段和導覽連結都拿掉（/brd 最後一句直接寫在 patches.json）
     ['<p>想存金幣買坐騎、付團費？看 <a href="gold.html" style="color:#f2b632;font-weight:600">賺G攻略</a>：專業冷卻、採集、單刷、週常任務金和拍賣行。</p>',
      '<p>想在遊戲裡直接發需求、報名開團？裝 <a href="addon.html" style="color:#f2b632;font-weight:600">公會插件 R41 公會助手（0.4 BETA）</a>：下載和安裝說明。</p>', 'r'],
     ['<a href="gold.html">賺G攻略 →</a>', '<a href="addon.html">公會插件 →</a>', 'r'],

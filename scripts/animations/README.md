@@ -2,7 +2,7 @@
 
 - 動畫引擎和場景在 `public/raidanim/`：`raidanim.js`、`raidanim.css`、`scenes/<王>.js`（紫晶雷克斯有順時針／逆時針兩版）。
 - `node test.mjs`：檢查每個場景的站位、散開距離、時間順序。
-- `node pages.mjs [來源 html] [--plain]`：把深穴頁原文拆成入口頁和五個首領頁，輸出 `site/` 和單檔 `preview.html`（兩者不進 repo）。不帶參數時用 `source/` 的凍結版加 `merge.mjs` 的補充；來源頁已經併好補充時加 `--plain`。
+- `node pages.mjs [來源 html] [--plain]`：把深穴頁原文拆成入口頁和五個首領頁，輸出 `site/` 和單檔 `preview.html`（兩者不進 repo）。現在的內文來源是 `source/barrow-deeps_2026-12-24_merged.html`，補充都已經併進去，執行：`node pages.mjs source/barrow-deeps_2026-12-24_merged.html --plain`。要改字就改這個檔案。舊的 `barrow-deeps_2026-12-24_0750Z.html` 和 `merge.mjs` 只留作記錄。
 - `node templates.mjs`：把 `site/` 轉成 `public/raidanim/pages/*.txt`，頁面有變時更新 `_worker.js` 的 `BD_V`。
 
 網址：`/barrow-deeps`（入口）、`/barrow-deeps/<chillhowl|amethrax|tangleclaw|khalith|well>`。
