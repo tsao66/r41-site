@@ -17,7 +17,7 @@ export function mount(root, opt = {}) {
   <div class="o3-opt"><ul>${Object.values(ROLE).map(r => `<li style="--c:${r.c}">${r.n}</li>`).join('')}</ul><label hidden>旁白聲音 <select></select></label><p class="o3-note" role="status"></p></div>`;
   const stage = $(root, '.o3-stage'), cv = $(root, 'canvas'), sub = $(root, '.o3-sub'), tags = $(root, '.o3-tags'), bar = $(root, 'input'), bPlay = $(root, '.o3-play'), bSnd = $(root, '.o3-snd'), bRate = $(root, '.o3-rate'), start = $(root, '.o3-start'), sel = $(root, 'select'), note = $(root, '.o3-note'), chap = [...root.querySelectorAll('.o3-chap button')], phs = [...root.querySelectorAll('.o3-ph button')], phOf = i => PHASES.reduce((a, x, k) => i >= x.i ? k : a, 0);
   const small = Math.min(screen.width, screen.height) < 700;
-  let sc; try { sc = createScene(cv, { quality: small ? .5 : 1 }); } catch (e) { stage.innerHTML = '<p class="o3-fail">這台裝置開不了 3D 畫面，請改看下面的講稿。</p>'; $(root, '.o3-bar').hidden = true; console.error(e); return null; }
+  let sc; try { sc = createScene(cv, { quality: small ? .5 : 1 }); } catch (e) { stage.innerHTML = '<p class="o3-fail">這台裝置開不了 3D 畫面，請看下面各階段的圖文說明。</p>'; root.querySelectorAll('.o3-bar,.o3-ph,.o3-chap,.o3-opt').forEach(x => { x.hidden = true; }); console.error(e); return null; }
   const sfx = new Sfx(TIMES); let t = 0, wall = 0, last = 0, playing = false, sound = false, rate = 0, cur = -1, said = -1, speaking = false, voice = null, el = null, token = 0, visible = true;
 
   /* ---- 旁白 ---- */
@@ -53,7 +53,7 @@ export function mount(root, opt = {}) {
   cv.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.m += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; if (drag.m > 6) { sc.orbit.yaw -= dx * .006; if (e.pointerType === 'mouse') sc.orbit.pitch -= dy * .004; } });
   cv.addEventListener('pointerup', () => { if (drag && drag.m <= 6) setPlay(!playing); drag = null; }); cv.addEventListener('pointercancel', () => { drag = null; });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) setPlay(false); });
-  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(stage);
+  new IntersectionObserver(e => { visible = e[e.length - 1].isIntersecting; }).observe(stage);
 
   /* ---- 畫面 ---- */
   const pool = [], hpI = $(root, '.o3-hp i'), hpE = $(root, '.o3-hp em');
