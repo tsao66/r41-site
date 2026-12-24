@@ -10,3 +10,6 @@ node_modules/
 *.jsonl
 *.xlsx
 page-data*.json
+# 動畫頁產生的檔案
+scripts/animations/site/
+scripts/animations/preview.html

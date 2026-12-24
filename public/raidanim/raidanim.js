@@ -305,17 +305,19 @@
     function draw() { if (!bg) return; const w = cv.clientWidth, k = cv.width / W; g.setTransform(k, 0, 0, k, -VX * k, -VY * k); g.X = VX; g.K = w / W * clamp(720 / w, 1, 1.18); g.W = W; render(g, sc, t, role, bg);
       seek.value = t; seek.style.setProperty('--p', t / sc.length * 100 + '%'); const c = chapterAt(sc, t); if (c !== cur) { cur = c; info(); } }
     function info() { const c = sc.chapters[cur], dd = el.querySelectorAll('.ra-cap dd'), du = q('.ra-duty'); q('.ra-cap h3').textContent = c.title; dd[0].textContent = c.skill; dd[1].textContent = c.pos; du.hidden = !role; if (role) { du.style.setProperty('--c', ROLE[role].c); du.firstChild.textContent = ROLE[role].n; dd[2].textContent = c.duty[role]; } chaps.forEach((b, i) => b.setAttribute('aria-current', i === cur)); }
-    function tick(n) { if (!on) return; const dt = Math.min(.1, (n - last) / 1000); last = n; t += dt * speed; if (t >= sc.length) { t = sc.length; set(false); } draw(); if (on) raf = requestAnimationFrame(tick); }
+    function tick(n) { if (!on) return; const dt = clamp((n - last) / 1000, 0, .1); last = n; t += dt * speed; if (t >= sc.length) { t = sc.length; set(false); } draw(); if (on) raf = requestAnimationFrame(tick); }
     function set(v) { if (v && t >= sc.length) t = 0; if (v) started = true; on = v; play.textContent = v ? '暫停' : t >= sc.length ? '重播' : '播放'; big.hidden = started; cancelAnimationFrame(raf); if (v) { last = performance.now(); raf = requestAnimationFrame(tick); } }
     play.onclick = () => set(!on); big.onclick = () => set(true); cv.onclick = () => set(!on);
     seek.oninput = () => { started = true; big.hidden = true; t = +seek.value; if (!on) set(false); draw(); };
     spd.onclick = () => { const a = [1, 1.5, 2, .5]; speed = a[(a.indexOf(speed) + 1) % 4]; spd.textContent = speed + '×'; };
-    chaps.forEach((b, i) => b.onclick = () => { t = sc.chapters[i].t + .01; draw(); set(true); });
+    chaps.forEach((b, i) => b.onclick = () => { t = sc.chapters[i].t + .01; draw(); set(true); show(); });
+    function show() { const r = cv.getBoundingClientRect(), top = 60; if (r.top < top || r.top + r.height * .7 > root.innerHeight) root.scrollBy({ top: r.top - top, behavior: still ? 'auto' : 'smooth' }); } // 手機上點技能時把動畫捲回畫面
     roles.forEach(b => b.onclick = () => { role = b.dataset.r; roles.forEach(x => x.setAttribute('aria-pressed', x === b)); info(); draw(); });
     const vars = [...el.querySelectorAll('.ra-var button')], all = sc.variants; vars.forEach((b, i) => b.onclick = () => { sc = all[i][1]; vars.forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
     set(false); const ro = new ResizeObserver(size); ro.observe(cv);
     if (root.IntersectionObserver) { const io = new IntersectionObserver(es => { if (!es[0].isIntersecting && on) set(false); }); io.observe(cv); }
     if (opt.autoplay && !still) set(true);
+    const nav = document.querySelector('nav [aria-current]'); if (nav) { const b = nav.parentNode; b.scrollLeft = nav.offsetLeft - b.offsetLeft - (b.clientWidth - nav.offsetWidth) / 2; } // 窄畫面：目前的王捲進導覽列
     const api = { pause() { set(false); }, seek(v) { set(false); started = true; big.hidden = true; t = v; draw(); }, get t() { return t; } }; el.raidAnim = api; return api;
   }
   function still(cv, sc, t) { // 靜態縮圖

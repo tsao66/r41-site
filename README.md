@@ -12,11 +12,12 @@
 
 | 路徑 | 內容 |
 |---|---|
-| `public/` | 線上部署 `7d2abb2d`（2026-12-24 16:39 TW）的完整快照，和 Cloudflare 上的檔案逐位元相同（插件 zip 除外，放在 r41-addon）。含 `_worker.js`、`_routes.json` |
-| `pages-final/` | 首頁和攻略頁「訪客實際看到」的版本（onyxia.html 已和 public/ 相同，線上直接用新檔）。線上這幾頁是較舊的檔案，由 `_worker.js` 即時套用修正（台灣用語、首頁區塊等）；這裡是套用後的整份 HTML，下次整理部署時可直接取代 `public/` 對應檔案 |
+| `public/` | 線上部署 `0820cdb7`（2026-12-24 16:45 TW）的完整快照，和 Cloudflare 上的檔案逐位元相同（插件 zip 除外，放在 r41-addon）。含 `_worker.js`、`_routes.json` |
+| `pages-final/` | 首頁和攻略頁「訪客實際看到」的版本（onyxia.html 已和 public/ 相同，線上直接用新檔）。線上這幾頁是較舊的檔案，由 `_worker.js` 即時套用修正（台灣用語、首頁區塊等）；深穴五個首領頁在 `pages-final/barrow-deeps/`。首頁是耶誕佈景結束後的樣子。這裡是套用後的整份 HTML，下次整理部署時可直接取代 `public/` 對應檔案 |
 | `schema.sql` | D1 資料表：posts、blocks、block_history、join_requests（含 agreed 欄位） |
 | `scripts/patches/` | 產生 `_worker.js` 內頁面修正（台灣用語替換等）的腳本與 patches.json |
 | `scripts/homepage/` | 產生首頁公會裝備統計的腳本與樣板。需要的公會成員原始資料（roster/gear）沒有放進 repo |
+| `scripts/animations/` | 深穴前五王一王一頁和走位動畫的產生、檢查腳本，用法看裡面的 README |
 | `scripts/xmas/` | 首頁耶誕佈景：`node theme.mjs <舊 worker> <新 worker>` 把佈景加進 `_worker.js`。台北時間 2026-12-28 00:00 起 worker 自動不再加上，首頁恢復原樣 |
 | `wrangler.toml.example` | 本機測試用的 wrangler 設定範例 |
 
