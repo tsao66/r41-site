@@ -24,15 +24,41 @@ async function barrow(req, env, url) {
   if (id && !BD_ID.includes(id)) return Response.redirect(url.origin + '/barrow-deeps', 302);
   const clean = '/barrow-deeps' + (id ? '/' + id : '');
   if (url.pathname !== clean) return Response.redirect(url.origin + clean + url.search, 301);
-  const etag = '"bd-' + BD_V + '-' + (id || 'entry') + '"';
+  const etag = '"bd-' + BD_V + '-' + (id || 'entry') + '-r1"';
   const head = { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=0, must-revalidate', etag, 'x-content-type-options': 'nosniff', 'referrer-policy': 'strict-origin-when-cross-origin' };
   if ((req.headers.get('if-none-match') || '').includes(etag)) return new Response(null, { status: 304, headers: head });
   const get = p => env.ASSETS.fetch(new Request(url.origin + p));
   const [t, b] = await Promise.all([get('/raidanim/pages/' + (id || 'entry') + '.txt'), get('/barrow-deeps')]);
   const u = new Uint8Array(await b.arrayBuffer());
   if (t.status !== 200 || b.status !== 200 || u.length !== BD_LEN) return new Response(u, { status: b.status, headers: { 'content-type': 'text/html; charset=utf-8' } });
-  const parts = (await t.text()).split(/@@(\d+)@@/).map((x, i) => i % 2 ? u.subarray(BD_IMG[x * 2], BD_IMG[x * 2 + 1]) : enc.encode(x));
+  const parts = brand(await t.text(), clean).split(/@@(\d+)@@/).map((x, i) => i % 2 ? u.subarray(BD_IMG[x * 2], BD_IMG[x * 2 + 1]) : enc.encode(x));
   return new Response(new Blob(parts), { status: 200, headers: head });
+}
+// ── R 標誌：所有頁面的分頁圖示和手機主畫面圖示，加上攻略頁左上角回首頁的 R。送出時才加，換新的 html（包括 index.html）不用動。
+const ICO = '<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="192x192" href="/r-icon.png"><link rel="apple-touch-icon" href="/r-icon.png">';
+const RL_CSS = '<style>.rl{display:inline-block;margin-right:12px;vertical-align:middle}.rl img{display:block;width:40px;height:40px;border-radius:9px}.rl.rt{position:absolute;margin-top:-48px}nav .rl{display:flex;align-items:center;margin:0;padding:0 8px;position:sticky;left:0;z-index:1;background:#0c1016;box-shadow:-12px 0 #0c1016}nav .rl img{width:30px;height:30px;border-radius:7px}.rl:hover img{outline:2px solid #f2b632}</style>';
+const RL_PAGES = /^\/(barrow-deeps(\/\w+)?|brd|drakefire|dungeons|guides|hyjal|lv60|onyxia|winterveil)$/;
+const rl = c => '<a class="rl' + c + '" href="/" title="回公會首頁"><img src="/r-icon.png" width="40" height="40" alt="回公會首頁"></a>';
+function brand(t, path) {
+  if (!t.includes('</head>')) return t;
+  const g = RL_PAGES.test(path);
+  t = t.replace(/<link rel="(icon|apple-touch-icon)"[^>]*>\n?/g, '').replace('</head>', () => ICO + (g ? RL_CSS : '') + '</head>');
+  if (!g) return t;
+  const b = t.indexOf('<body'), h = t.slice(b);
+  const m = /<p class="back">|(?=<a class="back")/.exec(h), n = m || /<header[^>]*>|<nav[^>]*><div[^>]*>/.exec(h);
+  if (b < 0 || !n) return t;
+  const i = b + n.index + n[0].length;
+  return t.slice(0, i) + rl(!m && n[0].startsWith('<header') ? ' rt' : '') + t.slice(i);
+}
+async function brandRes(res, path) {
+  if (res.status !== 200 || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+  const h = new Headers(res.headers), et = h.get('etag'); h.delete('content-length');
+  if (et) h.set('etag', et.replace(/"$/, '-r1"'));
+  const u = new Uint8Array(await res.arrayBuffer());
+  // 只解碼最前面到導覽列為止，後面的內容原樣送出。
+  const end = findB(u, enc.encode(RL_PAGES.test(path) ? '</nav>' : '</head>'), 0);
+  if (end < 0) return new Response(u, { status: 200, headers: h });
+  return new Response(new Blob([enc.encode(brand(new TextDecoder().decode(u.subarray(0, end + 7)), path)), u.subarray(end + 7)]), { status: 200, headers: h });
 }
 function findB(u, p, from, end) {
   const n = p.length, last = (end ?? u.length) - n;
@@ -285,7 +311,7 @@ function xmas(html, now) {
     .replace(/<\/body>(?![\s\S]*<\/body>)/, () => off + '</body>');
 }
 
-export default {
+const site = {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === '/api' || url.pathname.startsWith('/api/')) {
@@ -296,7 +322,7 @@ export default {
     if ((req.method === 'GET' || req.method === 'HEAD') && /^\/barrow-deeps(\.html)?(\/|$)/.test(url.pathname)) return barrow(req, env, url);
     const isHome = url.pathname === '/' || url.pathname === '/index.html';
     let areq = req;
-    if (isHome || PATCH[url.pathname.replace(/\.html$/, '')]) { const hh = new Headers(req.headers); hh.delete('if-none-match'); hh.delete('if-modified-since'); areq = new Request(req, { headers: hh }); }
+    { const hh = new Headers(req.headers); hh.delete('if-none-match'); hh.delete('if-modified-since'); areq = new Request(req, { headers: hh }); }
     const res = await env.ASSETS.fetch(areq);
     // 首頁：留言板按鈕改名「需求互助」，沒有按鈕的舊版首頁自動補上；另外拿掉已不用的裝備出處說明。
     // 之後換上新版 index.html 時，這些替換找不到字串就不會動，可以保留。
@@ -345,7 +371,7 @@ export default {
         const m = html.lastIndexOf('</main>');
         if (m > 0) html = html.slice(0, m) + '<p class="adm" style="text-align:right;font-size:12px;margin:32px 0 6px;opacity:.55"><a href="raids-edit.html" style="color:#8a7d64;text-decoration:none">管理員：編輯本週開團</a></p>\n' + html.slice(m);
       }
-      html = xmas(html, Date.now());
+      html = brand(xmas(html, Date.now()), '/');
       const h = new Headers(res.headers); h.delete('content-length'); h.delete('etag');
       return new Response(html, { status: res.status, headers: h });
     }
@@ -367,5 +393,13 @@ export default {
       return new Response(new Blob(parts || [u]), { status: 200, headers: h });
     }
     return res;
+  },
+};
+
+export default {
+  async fetch(req, env) {
+    const p = new URL(req.url).pathname, res = await site.fetch(req, env);
+    if (p === '/' || p === '/index.html' || p.startsWith('/api') || p.startsWith('/barrow-deeps')) return res; // 首頁和深穴在裡面就加好了
+    return brandRes(res, p.replace(/\.html$/, ''));
   },
 };
