@@ -5,7 +5,8 @@ for m in d['members']+d['low']: m.pop('rk',None); m.pop('ro',None)
 d['guild'].pop('ranks',None)
 worn={e[0] for x in d['members'] for e in x['i'] if e}; d['src']={k:v for k,v in d['src'].items() if k in worn}
 js=json.dumps(d,ensure_ascii=False,separators=(',',':')); assert '階級' not in js and '</script' not in js
-h=open(sys.argv[1],newline='',encoding='utf-8').read(); i=h.index('>',h.index('<script id="data"'))+1; j=h.index('</script>',i); old=json.loads(h[i:j])
+h=open(sys.argv[1],newline='',encoding='utf-8').read(); assert 'class="nw' not in h and 'gear(m)+stat(m)' in h  # .nw = blinking NEW badge injected by _worker.js; stats strip stays at the bottom
+i=h.index('>',h.index('<script id="data"'))+1; j=h.index('</script>',i); old=json.loads(h[i:j])
 # the intro line above the raids has its own read date, outside the data block
 time=re.search(r'（台灣 \d\d:\d\d～(\d\d:\d\d)）重讀',d['notes'][1]).group(1)
 head,k=re.subn(r'(取自英雄榜，)\d{4}-\d\d-\d\d [^，]{1,8}讀取',lambda m:f"{m[1]}{d['guild']['read']} {time} 讀取",h[:i]); assert k==1

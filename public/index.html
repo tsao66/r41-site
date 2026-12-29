@@ -84,13 +84,13 @@ pre,.scroll{overflow-x:auto}
 .gin{margin:6px 0 0;color:#eadfc8;font-size:17px}.gin b{color:#f2b632;font-size:20px}.gin .sub{color:#c8b896;font-size:14px}
 .gtab{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}.gtab button{min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}.gtab button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#14110d)}.gtab button[aria-selected=true] .sub{color:inherit}
 #ml.hi .m>button,#hd.hi{grid-template-columns:minmax(0,1.8fr) minmax(0,1.2fr) minmax(0,1.5fr) minmax(0,.9fr) minmax(0,.8fr) repeat(4,minmax(0,.55fr))}
-.ll{font-size:14px}.nw{white-space:nowrap}.stt p{margin:2px 0 0;grid-column:1/-1}.stt>div:nth-child(n+5){grid-column:1/-1}
+.ll{font-size:14px}.stt{display:flex;flex-wrap:wrap;gap:2px 14px;padding:8px 12px 10px;border-top:1px solid var(--line);font-size:13px}.stt>div{display:flex;gap:5px;white-space:nowrap}.stv+.stv{margin-inline-start:3px}.stw{display:none}.stt p{flex-basis:100%;margin:0;color:var(--mut);font-size:12px}
 .pf{font-size:13px;line-height:1.35}
 #ml.lo .lr,#hd.lo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1.3fr) minmax(0,.6fr);gap:8px;align-items:center}
 #ml.lo .lr{padding:10px 12px;min-height:44px}
 .mo{display:none}.rkn{display:inline-block;min-width:2.2em;color:var(--mut);font-variant-numeric:tabular-nums}.ai{font-weight:600;color:var(--gold)}
 #gd .bl{background:light-dark(#cbbd9e,#5a4a30)}#gd>div.sel span:first-child{color:var(--gold);font-weight:600}
-@media(max-width:700px){#ml.hi .m>button,#hd.hi{grid-template-columns:minmax(0,1.6fr) minmax(0,.75fr) minmax(0,.8fr) minmax(0,.45fr)}#ml.lo .lr,#hd.lo{grid-template-columns:minmax(0,1.8fr) minmax(0,.5fr)}.hm{display:none!important}.mo{display:inline}}
+@media(max-width:700px){#ml.hi .m>button,#hd.hi{grid-template-columns:minmax(0,1.6fr) minmax(0,.75fr) minmax(0,.8fr) minmax(0,.45fr)}#ml.lo .lr,#hd.lo{grid-template-columns:minmax(0,1.8fr) minmax(0,.5fr)}.hm{display:none!important}.mo{display:inline}.stt{gap:4px 16px;font-size:14px}.stt>div{flex-basis:100%;white-space:normal}.stt .k{flex:none;width:4.5em}.stv{display:inline-block;white-space:nowrap;margin-inline:0 6px!important}.stw{display:inline}}
 </style></head><body>
 <header><div class="w">
 <h1 class="sr">羅斯福路四段一號</h1>
@@ -197,9 +197,9 @@ const HIDEM={hi:['c','pf','b','sc','en'],lo:['c','r']};
 let grp='hi',shown=40;const SK={hi:['ai',-1],lo:['l',-1]};const open=new Set();
 const drawHd=()=>{const [sk,sd]=SK[grp];$('hd').innerHTML=COLS[grp].map(([k,t,num])=>`<button type="button" data-k="${k}" class="${num?'n ':''}${sk==k?'on ':''}${HIDEM[grp].includes(k)?'hm':''}">${t}${sk==k?(sd<0?' ▼':' ▲'):''}</button>`).join('')};
 const LD=v=>v?`${+v.slice(5,7)}/${+v.slice(8,10)}`:'—';
-const P3=a=>['近戰','遠程','法術'].map((t,i)=>`<span class="nw">${t} ${a[i]==null?'—':a[i]+'%'}</span>`).join('・');
+const P3=a=>[['近','戰'],['遠','程'],['法','術']].map(([t,u],i)=>`<span class="stv">${t}<span class="stw">${u}</span> ${a[i]==null?'—':a[i]+'%'}</span>`).join(' ');
 const stat=m=>{const s=m.st,R=(k,v)=>`<div><span class="k">${k}</span><span>${v}</span></div>`,X='<span class="k">—</span>';
- return `<div class="gr stt">${R('最後上線',m.ll?E(m.ll):X)}${R('生命',m.hp==null?X:m.hp.toLocaleString('en-US'))}${R('護甲',s?s[0].toLocaleString('en-US')+(m.c=='德魯伊'&&!s[5]?'<span class="sub">（沒變身時）</span>':''):X)}${R('治療加成',s?s[3]:X)}${R('命中',s?P3(s[1]):X)}${R('爆擊',s?P3(s[2]):X)}${R('抗性',s?['火焰','冰霜','自然','暗影','秘法'].map((t,i)=>`<span class="nw">${t} ${s[4][i]??'—'}</span>`).join('・'):X)}<p class="sub">${m.no?E(m.no):`上次登出時的數字，${E(GU.at)} 讀取。`}</p></div>`};
+ return `<div class="stt">${R('最後上線',m.ll?E(m.ll):X)}${R('生命',m.hp==null?X:m.hp.toLocaleString('en-US'))}${R('護甲',s?s[0].toLocaleString('en-US'):X)}${R('治療加成',s?s[3]:X)}${R('命中',s?P3(s[1]):X)}${R('爆擊',s?P3(s[2]):X)}${R('抗性',s?['火焰','冰霜','自然','暗影','秘法'].map((t,i)=>`<span class="stv">${t} ${s[4][i]??'—'}</span>`).join(' '):X)}<p>${m.no?E(m.no):`上次登出時的數字，${E(GU.at)} 讀取。${s&&m.c=='德魯伊'&&!s[5]?'護甲是沒變身時的數字。':''}`}</p></div>`};
 const PF=m=>{const p=(m.pf||[]).filter(x=>x[2]);return p.length?p.map(x=>`${E(x[0])} ${x[1]}`).join('・'):'<span class="sub">—</span>'};
 const gear=m=>`<div class="gr">${m.i.map((e,i)=>`<div><span class="k">${E(S[i])}</span><span>${e?`<span class="q${e[1]}">${E(e[0])}</span> ${IL(e[3])}${e[2]?`<small>${E(e[2])}</small>`:''}${SRC(e[0])}`:'<span class="k">—</span>'}</span></div>`).join('')}<div><span class="k">平均物品等級</span><span>${m.ai??'—'}${m.ni?`<span class="sub">（${m.ni} 件查不到等級，不計）</span>`:''}</span></div><div><span class="k">天賦</span><span>${E(m.t)}</span></div><div><span class="k">專業</span><span>${(m.pf||[]).length?(m.pf||[]).map(x=>x[2]?`${E(x[0])} ${x[1]}`:`<span class="sub">${E(x[0])} ${x[1]}</span>`).join('・'):'頁面無資料'}</span></div></div>`;
 const draw=()=>{
@@ -216,7 +216,7 @@ const draw=()=>{
  $('cnt').textContent=`${grp=='hi'?'60 級':'1~59 級'} ${L.length} 位符合`+(q?`（含「${q}」）`:'')+(grp=='lo'?'。1~59 級只列名單，沒有讀裝備。':'。點角色看身上裝備。');
  const rank=grp=='hi'&&sk=='ai'&&sd<0;
  $('ml').innerHTML=L.slice(0,shown).map((m,ix)=>grp=='hi'
-  ?`<div class="m"><button type="button" aria-expanded="${open.has(m.n)}" data-n="${E(m.n)}"><span>${rank?`<span class="rkn">${ix+1}</span>`:''}<span class="nm">${E(m.n)}</span><span class="sub mo"> ${E(m.c)}</span></span><span class="hm">${E(m.c)}<span class="sub"> ${E(m.s)}</span></span><span class="hm pf">${PF(m)}</span><span class="n ll">${LD(m.ll)}<span class="hm sub"> ${E((m.ll||'').slice(11))}</span></span><span class="n ai">${m.ai??'—'}</span><span class="n q4">${m.e}</span><span class="n q3 hm">${m.b}</span><span class="n hm">${m.sc.toFixed(2)}</span><span class="n hm">${m.en}</span></button>${open.has(m.n)?stat(m)+gear(m):''}</div>`
+  ?`<div class="m"><button type="button" aria-expanded="${open.has(m.n)}" data-n="${E(m.n)}"><span>${rank?`<span class="rkn">${ix+1}</span>`:''}<span class="nm">${E(m.n)}</span><span class="sub mo"> ${E(m.c)}</span></span><span class="hm">${E(m.c)}<span class="sub"> ${E(m.s)}</span></span><span class="hm pf">${PF(m)}</span><span class="n ll">${LD(m.ll)}<span class="hm sub"> ${E((m.ll||'').slice(11))}</span></span><span class="n ai">${m.ai??'—'}</span><span class="n q4">${m.e}</span><span class="n q3 hm">${m.b}</span><span class="n hm">${m.sc.toFixed(2)}</span><span class="n hm">${m.en}</span></button>${open.has(m.n)?gear(m)+stat(m):''}</div>`
   :`<div class="m"><div class="lr"><span><span class="nm">${E(m.n)}</span><span class="sub mo"> ${E(m.c)}・${E(m.r)}</span></span><span class="hm">${E(m.c)}</span><span class="hm">${E(m.r)}</span><span class="n">${m.l}</span></div></div>`).join('');
  $('mo').hidden=L.length<=shown;$('mo').textContent=`顯示更多（還有 ${L.length-shown} 位）`;
 };
