@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-base="/top100-data/"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四公會 60 級裝備排行：各職業前 100 名</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="192x192" href="/r-icon.png"><link rel="apple-touch-icon" href="/r-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d2,#14110d);--pan:light-dark(#fbf6ea,#1f1a14);--ink:light-dark(#2a2016,#eadfc8);--mut:light-dark(#6d5d48,#a8987c);--line:light-dark(#d6c7a6,#3a3024);--gold:light-dark(#8a5a00,#f2b632);--q0:light-dark(#6f6f6f,#9d9d9d);--q1:light-dark(#3d3d3d,#e8e8e8);--q2:light-dark(#127000,#2fd300);--q3:light-dark(#005fbf,#3a9bff);--q4:light-dark(#8a2fd6,#b866ff);--q5:light-dark(#a85000,#ff8000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}
+header{background:light-dark(#2a2016,#0c0a07);color:#eadfc8;padding:26px 0;border-bottom:3px solid #b8860b}
+h1{font:900 clamp(30px,6vw,46px)/1.1 "Noto Serif TC",serif;color:#f2b632;margin:0;text-wrap:balance}
+header p{margin:10px 0 0;color:#d9c9a3;max-width:62ch}header a{color:#f2b632}
+#cb{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 12px}
+button{font:inherit;cursor:pointer}
+#cb button{min-height:44px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink);font-weight:600}
+#cb button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:light-dark(#fff,#14110d)}
+input{font:inherit;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink)}
+input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#cnt{color:var(--mut);font-size:14px;margin:10px 0}
+.m{background:var(--pan);border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+.m>button,.hd{display:grid;grid-template-columns:2.6em minmax(0,2.2fr) minmax(0,1.3fr) minmax(0,1.6fr) 5em 3.5em;gap:8px;align-items:center;width:100%;padding:9px 12px;text-align:start}
+.m>button{border:0;background:none;color:inherit;min-height:48px}.hd{color:var(--mut);font-size:13px;padding-block:0 6px}
+.nm{font-weight:600;overflow-wrap:anywhere}.sub{color:var(--mut);font-size:13px}.rk{color:var(--mut)}.n{text-align:end;font-variant-numeric:tabular-nums}.ai{font-weight:600;color:var(--gold)}
+.mo{display:none}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:4px 18px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.gr div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:6px;font-size:14px;padding:3px 0}.gr small{display:block;color:var(--q2);font-size:13px}.k{color:var(--mut)}
+.q0{color:var(--q0)}.q1{color:var(--q1)}.q2{color:var(--q2)}.q3{color:var(--q3)}.q4{color:var(--q4)}.q5{color:var(--q5)}
+#more{display:block;margin:14px auto;min-height:44px;padding:8px 20px;border:1px solid var(--gold);border-radius:6px;background:none;color:var(--gold)}[hidden]{display:none!important}
+footer{color:var(--mut);font-size:14px;padding:18px 0 40px}footer a{color:var(--gold)}footer p{margin:6px 0;max-width:70ch}
+@media(max-width:640px){.m>button,.hd{grid-template-columns:2.2em minmax(0,1fr) 4.2em 2.6em}.hm{display:none}.mo{display:block}}
+</style></head><body>
+<header><div class="w"><h1>四公會 60 級<br>裝備排行</h1><p id="lead">載入中…</p><p><a href="/">回公會首頁</a></p></div></header>
+<main class="w">
+<div id="cb" role="group" aria-label="選擇職業"></div>
+<input id="q" type="search" placeholder="搜尋角色、公會或裝備名稱" aria-label="搜尋角色、公會或裝備名稱">
+<p id="cnt" aria-live="polite"></p>
+<div class="hd"><span>名次</span><span>角色</span><span class="hm">職業／天賦</span><span class="hm" id="h4">公會</span><span class="n">物品等級</span><span class="n">史詩</span></div>
+<div id="ml"></div><button id="more" type="button" hidden></button>
+</main>
+<footer><div class="w" id="ft"></div></footer>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SL=['頭','頸','肩','背','胸','襯衣','外袍','手腕','手','腰','腿','腳','戒指1','戒指2','飾品1','飾品2','主手','副手','遠程/聖物'];
+const BASE=document.documentElement.dataset.base||'';
+let D,cls=9,shown=50,tick=0;const G={},open=new Set();
+const load=k=>G[k]??=fetch(`${BASE}gear-${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete G[k];return null});
+const gear=m=>m?`<div class="gr">${m.i.map((e,i)=>`<div><span class="k">${SL[i]}</span><span>${e?`<span class="q${+e[1]}">${E(e[0])}</span>${e[3]==null?'':` <span class="sub">${+e[3]}</span>`}${e[2]?`<small>${E(e[2])}</small>`:''}`:'<span class="k">空</span>'}</span></div>`).join('')}<div><span class="k">種族</span><span>${E(m.r)}</span></div><div><span class="k">天賦</span><span>${E(m.t||'無資料')}</span></div></div>`:'<div class="gr">裝備沒有載入成功，請再點一次。</div>';
+const draw=async()=>{
+ const t=++tick,q=$('q').value.trim().toLowerCase();let all={};
+ if(q){$('cnt').textContent='搜尋中…';for(const k of cls?[cls]:D.classes.map((_,i)=>i+1))all[k]=await load(k)}
+ let L=D.rows.filter(r=>(!cls||r.c==cls)&&(!q||r.n.toLowerCase().includes(q)||r.g.toLowerCase().includes(q)||all[r.c]?.[r.n]?.i.some(e=>e&&e[0].toLowerCase().includes(q))));
+ if(!cls)L.sort((a,b)=>b.ai-a.ai||b.e-a.e);
+ const page=L.slice(0,shown),g={};for(const r of page)if(open.has(r.n))g[r.n]=(await load(r.c))?.[r.n];
+ if(t!=tick)return;
+ $('cnt').textContent=`${cls?D.classes[cls-1]:'全部職業'} ${L.length} 位${q?'符合':''}，點角色看裝備`;
+ $('ml').innerHTML=page.map((r,i)=>{const c=D.classes[r.c-1];return `<div class="m"><button type="button" data-n="${E(r.n)}" aria-expanded="${open.has(r.n)}"><span class="rk">${cls?r.r:i+1}</span><span class="nm">${E(r.n)}<span class="sub mo">${E(c)} ${E(r.s)}</span></span><span class="hm">${E(c)} <span class="sub">${E(r.s)}</span></span><span class="hm sub">${E(r.g)}${r.at?`<br>${E(r.at)}`:r.seen?`<br>${E(r.seen)} 上線`:''}</span><span class="n ai">${r.ai.toFixed(1)}</span><span class="n q4">${r.e}</span></button>${open.has(r.n)?gear(g[r.n]):''}</div>`}).join('')||'<p>沒有符合的角色，換個關鍵字試試。</p>';
+ $('more').hidden=L.length<=shown;$('more').textContent=`顯示更多（還有 ${L.length-shown} 位）`;
+ document.querySelectorAll('#cb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==cls));
+};
+fetch(BASE+'rows.json').then(r=>r.json()).then(d=>{D=d;$('lead').textContent=d.lead;$('ft').innerHTML=d.notes.map(x=>`<p>${E(x)}</p>`).join('');
+ $('cb').innerHTML=[...d.classes.map((c,i)=>[i+1,c]),[0,'全部']].map(([k,c])=>`<button type="button" data-c="${k}">${E(c)}</button>`).join('');draw()}).catch(()=>{$('lead').textContent='資料沒有載入成功，請重新整理頁面。'});
+$('cb').onclick=e=>{const b=e.target.closest('button');if(b){cls=+b.dataset.c;shown=50;draw()}};
+let w;$('q').oninput=()=>{clearTimeout(w);w=setTimeout(()=>{shown=50;draw()},200)};
+$('more').onclick=()=>{shown+=50;draw()};
+$('ml').onclick=e=>{const b=e.target.closest('button');if(b){const n=b.dataset.n;open.has(n)?open.delete(n):open.add(n);draw()}};
+}</script></body></html>
