@@ -2,7 +2,7 @@
 # usage: build9.py <outdir> <home_pull.json> <live index.html> <YYYY-MM-DD> <HH:MM～HH:MM>
 #   home_pull.json = {"roster":[[slug,name,surname,level,class,race,cid]...],"jobs":[{"k","state","data","err","upd"}...]}
 #   live index.html = the page now online: 天地 無用 (KEEP) and Lv60s the API answers 404 for keep their entry from it.
-import json, re, glob, sys
+import json, re, glob, sys, datetime
 from collections import Counter, defaultdict
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment
@@ -48,7 +48,13 @@ def ne(x): return re.sub(r'\s+','',re.sub(r'^(附魔：)+','',x)) if x else None
 def frozen(m):
     it={s:(None if not e else [e[0],QLO[e[1]],e[2],e[3],None]) for s,e in zip(SLOTS,m['i'])}
     tal=[[a,int(b)] for a,b in re.findall(r'([^\d/]+)(\d+)',m['t'])]
-    return dict(items=it,talents=tal,stats={'生命值':m['hp']},pf=m['pf'])
+    return dict(items=it,talents=tal,stats={'生命值':m['hp']},pf=m['pf'],ll=m.get('ll',''),st=m.get('st'))   # numbers of the same record travel with it
+TW=datetime.timezone(datetime.timedelta(hours=8)); clock=lambda ms: datetime.datetime.fromtimestamp(ms/1000,TW).strftime('%Y-%m-%d %H:%M')
+def numbers(s):   # [armor,[melee,ranged,spell hit %],[melee,ranged,spell crit %],healing,[fire,frost,nature,shadow,arcane],shifted?]
+    if not s or s.get('ar') is None: return None
+    r=lambda a:[None if x is None else round(x,1) for x in a]
+    return [s['ar'],r(s['hit']),r(s['cr']),s['heal'],s['res'],0 if s.get('pt')=='法力' else 1]
+READ=clock(max([P['at']]+[j['upd'] for j in P['jobs'] if j.get('upd')])); nostat=[]
 roster=[];L=[];kept=[];missing=[];noprof=[];oldprof=[];unk={};odd=Counter()
 for slug,n,sn,lvl,c,ra,cid in P['roster']:
     j=J.get(slug); d=json.loads(j['data']) if j and j.get('data') else None
@@ -56,9 +62,9 @@ for slug,n,sn,lvl,c,ra,cid in P['roster']:
     if ra not in RC or c not in CL: odd[(ra,c)]+=1
     r=dict(name=name,level=lvl,race=RC.get(ra,''),**{'class':CL.get(c,'')},rank=''); roster.append(r)
     if lvl!=60: continue
-    if name in KEEP: L.append({**r,**frozen(OLD[name])}); continue
+    if name in KEEP: L.append({**r,**frozen(OLD[name]),'no':f"裝備和生命是 {KEEP[name]} 的紀錄，那時沒有讀其他數值和上線時間，所以先空著。"}); continue
     if not d or d['lvl']!=60:
-        if name in OLD: L.append({**r,**frozen(OLD[name])}); kept.append(name)
+        if name in OLD: o=frozen(OLD[name]); L.append({**r,**o,'no':'官方這次查不到這個角色，沿用上次讀到的資料'+('。' if o['st'] else '，沒有的數值先空著。')}); kept.append(name)
         else: missing.append(name)
         continue
     it={s:None for s in SLOTS}
@@ -71,7 +77,8 @@ for slug,n,sn,lvl,c,ra,cid in P['roster']:
     if pf: pf=[[a,b,0 if a in SECP else 1] for a,b in sorted(pf,key=lambda x:(x[0] in SECP,SECP.index(x[0]) if x[0] in SECP else -x[1]))]
     elif OLD.get(name,{}).get('pf'): pf=OLD[name]['pf']; oldprof.append(name)
     else: noprof.append(name)
-    L.append({**r,'items':it,'talents':[[a,b] for a,b,act in (d['spec'] or []) if act is not False and b],'stats':{'生命值':(d.get('st') or {}).get('hp')},'pf':pf})
+    L.append({**r,'items':it,'talents':[[a,b] for a,b,act in (d['spec'] or []) if act is not False and b],'stats':{'生命值':(d.get('st') or {}).get('hp')},'pf':pf,'ll':clock(d['seen']) if d.get('seen') else '','st':numbers(d.get('st'))})
+    if not L[-1]['st'] or not L[-1]['ll']: nostat.append(name)
 assert len({r['name'] for r in roster})==len(roster),'duplicate names'
 src=json.load(open(G+'sources/item_sources.json',encoding='utf-8'))['items']
 IL={}   # by name, for the popular-items sheet: the level most wearers have
@@ -105,22 +112,23 @@ def sheet(name,head,data,widths=None):
     for i,h in enumerate(head,1): ws.column_dimensions[get_column_letter(i)].width=(widths[i-1] if widths else max(8,min(28,len(str(h))*2+2)))
     return ws
 wb.remove(wb.active)
-head=['角色','種族','職業','主天賦','天賦點','專業','生命值','平均物品等級','史詩','精良','優秀','普通以下','品質分數','附魔件數']+[ZH[s] for s in SLOTS]
+head=['角色','種族','職業','主天賦','天賦點','專業','最後上線','生命值','護甲','近戰命中%','遠程命中%','法術命中%','近戰爆擊%','遠程爆擊%','法術爆擊%','治療加成','火焰抗性','冰霜抗性','自然抗性','暗影抗性','秘法抗性','平均物品等級','史詩','精良','優秀','普通以下','品質分數','附魔件數']+[ZH[s] for s in SLOTS]
 data=[];cols=[]
+flat=lambda t:[t[0],*t[1],*t[2],t[3],*t[4]] if t else [None]*13
 for x in sorted(rows,key=lambda x:(-(x['ai'] or 0))):
     r=x['r']; it=r['items']
     tal='/'.join(f"{a}{b}" for a,b in (r.get('talents') or []))
-    row=[r['name'],r.get('race',''),r['class'],x['spec'],tal,'、'.join(f'{a} {b}' for a,b,_ in profs(r)),(r.get('stats') or {}).get('生命值'),x['ai'],x['qn']['epic']+x['qn']['legendary'],x['qn']['rare'],x['qn']['uncommon'],x['qn']['common']+x['qn']['poor'],x['score'],x['enc']]
+    row=[r['name'],r.get('race',''),r['class'],x['spec'],tal,'、'.join(f'{a} {b}' for a,b,_ in profs(r)),r.get('ll') or None,(r.get('stats') or {}).get('生命值'),*flat(r.get('st')),x['ai'],x['qn']['epic']+x['qn']['legendary'],x['qn']['rare'],x['qn']['uncommon'],x['qn']['common']+x['qn']['poor'],x['score'],x['enc']]
     for s in SLOTS:
         e=it[s]
         if not e: row.append(''); continue
         lv=e[3]
         row.append(e[0]+(f"（{lv}）" if lv is not None else '')+(f"〔{e[2]}〕" if e[2] else ''))
     data.append(row); cols.append([None if not it[s] else it[s][1] for s in SLOTS])
-ws=sheet('60級裝備',head,data,[18,10,8,10,16,40,8,10,6,6,6,8,8,8]+[24]*19)
+ws=sheet('60級裝備',head,data,[18,10,8,10,16,40,17,8]+[10]*13+[10,6,6,6,8,8,8]+[24]*19)
 for i,cq in enumerate(cols,2):
     for j,q in enumerate(cq):
-        if q: ws.cell(i,15+j).font=Font(color=QCOL[q])
+        if q: ws.cell(i,29+j).font=Font(color=QCOL[q])
 ws.auto_filter.ref=ws.dimensions
 low=[r for r in roster if r['level']<60]
 low.sort(key=lambda r:(-r['level'],rord(r['rank']),r['name']))
@@ -164,10 +172,12 @@ sheet('附魔覆蓋',['部位','有裝備人數','有附魔人數','附魔率','
 gi=[n for n,v in IL.items() if v[0] is not None]
 nslots=sum(x['ng'] for x in rows); nslots_il=nslots-sum(x['nil'] for x in rows)
 ws=wb.create_sheet('說明')
+NUM=f'數值讀取時間：{DAY} {WHEN}（台灣）。最後上線、生命、護甲、命中、爆擊、治療加成和抗性是角色上次登出時的數字，會跟著當時的裝備和天賦變動。德魯伊是沒變身時的數字，護甲不含熊形態。'
 notes=[f'公會 羅斯福路四段一號｜{len(roster)} 人｜聯盟・PvP・建立於 2026｜資料來源：暴雪官方（魔獸世界：永恆 台灣區）',
  f'名單：{DAY}（台灣 {WHEN}）重讀，{len(roster)} 人，60 級 {sum(1 for r in roster if r["level"]==60)} 人，1~59 級 {len(low)} 人。1~59 級只列名單，沒有讀裝備。',
  f'裝備統計只算 60 級 {len(rows)} 人，是 {DAY}（台灣 {WHEN}）重讀的裝備'+'，'.join(['']+[f'{k} 是 {v} 的裝備' for k,v in KEEP.items()])+(f'，另有 {len(kept)} 人官方這次查不到，保留上次讀到的裝備' if kept else '')+'。顯示的是角色上次登出時穿的裝備。'+(f'沒有裝備資料：{"、".join(missing)}。' if missing else ''),
  f'物品等級：查自 ForeverChanges（foreverchanges.pro）的永恆 1.60 物品資料，依物品編號對照，同名但等級不同的裝備會分開算。佔全部裝備欄的 {round(100*nslots_il/nslots)}% 查到物品等級。查不到的不顯示，也不算進平均。',
+ NUM,
  '平均物品等級＝17 個裝備欄（不含襯衣、外袍）中查得到物品等級的裝備平均；空欄不算。釣竿、任務道具等低等物品照實計入。',
  '品質分數＝17 個裝備欄的平均：史詩4、精良3、優秀2、普通1、粗糙0。附魔件數計算 頭、肩、背、胸、手腕、手、腿、腳、主手、副手（盾）。',
  '全公會職業分布用名單全部成員計算，不只 60 級。']
@@ -183,7 +193,7 @@ for x in rows:
     m60.append({'n':r['name'],'l':60,'r':r.get('race',''),'c':r['class'],'s':x['spec'],'rk':r['rank'],'ro':rord(r['rank']),
       't':'/'.join(f"{a}{b}" for a,b in (r.get('talents') or [])),'hp':(r.get('stats') or {}).get('生命值'),
       'e':x['qn']['epic']+x['qn']['legendary'],'b':x['qn']['rare'],'g':x['qn']['uncommon'],'w':x['qn']['common']+x['qn']['poor'],
-      'sc':x['score'],'en':x['enc'],'ai':x['ai'],'ni':x['nil'],'pf':profs(r),
+      'sc':x['score'],'en':x['enc'],'ai':x['ai'],'ni':x['nil'],'pf':profs(r),'ll':r.get('ll') or '','st':r.get('st'),**({'no':r['no']} if r.get('no') else {}),
       'i':[None if not r['items'][s] else [r['items'][s][0],QL.index(r['items'][s][1]),r['items'][s][2],r['items'][s][3]] for s in SLOTS]})
 mlow=[{'n':r['name'],'l':r['level'],'r':r['race'],'c':r['class'],'rk':r['rank'],'ro':rord(r['rank'])} for r in low]
 tabs={w.title:[[c.value for c in row] for row in w.iter_rows()] for w in wb.worksheets if w.title in ('職業統計',)}
@@ -208,11 +218,11 @@ print('!! EPIC/LEGENDARY without source:',[k for k,g in gap.items() if g[1] in('
 nn=sum(1 for v in src.values() if v[1]=='n')
 notes.append(f'裝備出處：查自阿莫比（wowamobi.com）物品資料庫，優先用阿莫比玩家在永恆實際記到的掉落、任務和商人；沒有玩家記錄的用經典版參考資料（標「經典版資料」）；阿莫比沒有的查 MetaForge；新團本、套裝和 PvP 紫裝查自 ForeverChanges、wowf.io、Method.gg 和 Wowhead。百分比是掉落機率。點出處可開 ForeverChanges 的物品頁。')
 guild={'n':len(roster),'n60':len([r for r in roster if r['level']==60]),'faction':'聯盟','type':'PvP','founded':'2026',
-       'classes':[[c,n,c60[c]] for c,n in cd.most_common()],'ranks':[[k,rc[k]] for k in sorted(rc,key=rord)],'read':DAY}
+       'classes':[[c,n,c60[c]] for c,n in cd.most_common()],'ranks':[[k,rc[k]] for k in sorted(rc,key=rord)],'read':DAY,'at':READ}
 json.dump({'slots':[ZH[s] for s in SLOTS],'members':m60,'low':mlow,'guild':guild,'tables':tabs,'notes':notes,'src':SRC},open('/home/user/work/data9.json','w',encoding='utf-8'),ensure_ascii=False)
 json.dump(unk,open(D+'unknown_levels.json','w',encoding='utf-8'),ensure_ascii=False,indent=0)
 print('roster',len(roster),'lv60',sum(r['level']==60 for r in roster),'rows',len(rows),'kept from live (404)',kept,'missing',missing,'odd',dict(odd))
-print('professions: kept old',oldprof,'none',noprof); print('unknown item levels',len(unk),sum(v[2] for v in unk.values()),'slot cover',nslots_il,nslots)
+print('professions: kept old',oldprof,'none',noprof); print('without numbers or last login (besides kept/pinned):',nostat); print('unknown item levels',len(unk),sum(v[2] for v in unk.values()),'slot cover',nslots_il,nslots)
 print('levels taken by name',len(viname),viname)
 print('names worn in 2 levels',{k:dict(c) for k,c in _c.items() if len([x for x in c if x])>1})
 print('ilvl range',min(x['ai'] for x in rows if x['ai']),max(x['ai'] for x in rows if x['ai']),[(x['r']['name'],x['ai']) for x in rows if x['r']['name'] in KEEP])
