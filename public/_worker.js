@@ -5,12 +5,13 @@ const LIM = { name: 24, when: 40, body: 1000 };
 const GAP_SEC = 10;          // 同一個人兩則留言至少隔幾秒
 const PAGE = 50;
 const HUB_CSS = '.hub{display:flex;align-items:center;gap:.6em;margin:.5em 0 .2em;padding:.55em .9em;border-radius:6px;background:#f2b632;color:#3a2a10;text-decoration:none;white-space:nowrap;overflow:hidden}.hub b{color:#1a140c;flex:none}.hub span{font-size:.9em;overflow:hidden;text-overflow:ellipsis}.hub:hover{background:#ffc94a}';
-const GL_HTML = '<details class="gbx"><summary>團本圖文攻略</summary><p class="gbs">含站位圖、動畫</p><p class="dc gl"><a class="gd" href="onyxia.html">黑龍公主</a> <a class="gd" href="barrow-deeps.html">地深獸穴八王 <b class="nw">(NEW)</b></a> <a class="gd" href="hyjal.html">海加爾山之巔 13 王</a></p></details>';
+const GL_HTML = '<details class="gbx"><summary>團本圖文攻略</summary><p class="gbs">含站位圖、動畫</p><p class="dc gl"><a class="gd" href="onyxia.html">黑龍公主</a> <a class="gd" href="barrow-deeps.html">地深獸穴八王 <b class="nw">(NEW)</b></a> <a class="gd" href="hyjal.html">海加爾山之巔 13 王</a> <a class="gd" href="guides.html">團本攻略總整理（影片・文章）</a></p></details>';
 const ADDON_BTN = '<a class="gd" href="addon.html">公會插件下載（0.6 BETA）</a>';
 const DF_HTML = '<details class="gbx"><summary>龍火護符專區</summary><p class="gbs">進黑龍公主的通行證，團隊每個人都要有自己的一個</p><p class="dc gl df"><a class="gd" href="drakefire.html">龍火護符是什麼・怎麼解</a> <a class="gd" href="brd.html">黑石深淵全解教學</a></p></details>';
 const DG_HTML = '<details class="gbx"><summary>一般副本任務影片</summary><p class="gbs">練等時的五人副本，任務一趟全清，聯盟、部落都有</p><p class="dc gl dg"><a class="gd" href="dungeons.html">13～60 級副本任務影片</a></p></details>';
+const L6_HTML = '<details class="gbx"><summary>60 級之後做什麼</summary><p class="gbs">每週必做、地城和鑰匙、任務線、聲望、PvP</p><p class="dc gl"><a class="gd" href="lv60.html">60 級攻略</a></p></details>';
 const DG_GUIDE = '<p>練等時的五人副本任務，看 <a href="dungeons.html" style="color:#f2b632;font-weight:600">一般副本任務影片</a>：每個副本的任務一趟全清，聯盟、部落都有。</p>';
-const GL_CSS = '.gbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:.5em;align-items:start;margin:.5em 0 .2em}.gbx{border:1px solid #b8860b;border-radius:6px}.gbx summary{display:flex;align-items:center;justify-content:space-between;gap:.8em;min-height:44px;padding:0 .9em;color:#f2b632;font-weight:600;cursor:pointer;list-style:none;border-radius:6px}.gbx summary::-webkit-details-marker{display:none}.gbx summary::after{content:"";flex:none;width:.5em;height:.5em;margin-top:-.25em;border:solid #f2b632;border-width:0 2px 2px 0;transform:rotate(45deg)}.gbx[open] summary::after{margin-top:.25em;transform:rotate(225deg)}.gbx summary:hover{background:#2a2219}.gbx summary:focus-visible{outline:2px solid #f2b632;outline-offset:2px}.gbx .gbs{margin:0;padding:0 .9em .5em;font-size:.85em;color:#d9c9a3}.gbx .dc{padding:0 .9em .75em}.dc.gl{margin:0}.nw{color:#c4160a;background:#fff3c4;border-radius:4px;padding:0 .3em;font-size:.85em;white-space:nowrap;animation:nw 1.1s ease-in-out infinite}@keyframes nw{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.nw{animation:none}}';
+const GL_CSS = '.gbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:.5em;align-items:start;margin:.5em 0 .2em}.gbx{border:1px solid #b8860b;border-radius:6px}.gbx summary{display:flex;align-items:center;justify-content:space-between;gap:.8em;min-height:44px;padding:0 .9em;color:#f2b632;font-weight:600;cursor:pointer;list-style:none;border-radius:6px}.gbx summary::-webkit-details-marker{display:none}.gbx summary::after{content:"";flex:none;width:.5em;height:.5em;margin-top:-.25em;border:solid #f2b632;border-width:0 2px 2px 0;transform:rotate(45deg)}.gbx[open] summary::after{margin-top:.25em;transform:rotate(225deg)}.gbx summary:hover{background:#2a2219}.gbx summary:focus-visible{outline:2px solid #f2b632;outline-offset:2px}.gbx .gbs{margin:0;padding:0 .9em .5em;font-size:.85em;color:#d9c9a3}.gbx .dc{padding:0 .9em .75em}.dc.gl{margin:0}.nw{color:#c4160a;background:#fff3c4;border-radius:4px;padding:0 .3em;font-size:.85em;white-space:nowrap;animation:nw 1.1s ease-in-out infinite}@keyframes nw{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.nw{animation:none}}';
 // 攻略頁線上修補：線上的 html 還是舊檔，送出時照這份清單改字（清單來源 patches_src.py）。
 // 用位元組比對，不解碼整頁，1.4 MB 的地深獸穴頁也幾乎不花 CPU。新檔已含標記 m 時整頁不動。
 const PV = 'p16';
@@ -331,22 +332,20 @@ const site = {
       html = html.split('開團專區（留言板）').join('需求互助（留言板）');
       if (!html.includes('href="board.html"')) html = html.replace('<a class="gd" href="guides.html">', '<a class="gd" href="board.html">需求互助（留言板）</a> <a class="gd" href="guides.html">');
       for (const s of SRC_NOTES) html = html.split(s).join('');
-      // 首頁：需求互助放最上面最大一塊，另外加 60 級攻略按鈕（新版 index.html 已內建時不動）。
+      // 首頁：需求互助放最上面最大一塊，原本的留言板按鈕換成公會插件下載（新版 index.html 已內建時不動）。
       if (!html.includes('class="hub"')) {
-        html = html.replace('<a class="gd" href="board.html">需求互助（留言板）</a> ', '<a class="gd" href="lv60.html">60 級之後做什麼</a> ');
+        html = html.replace('<a class="gd" href="board.html">需求互助（留言板）</a> ', ADDON_BTN + ' ');
         html = html.replace('<p class="dc">', '<a class="hub" href="board.html"><b>需求互助（留言板）</b><span>開任務團、組副本、找人幫忙做東西</span></a>\n<p class="dc">');
         html = html.replace('.dc a.gd:hover{background:#f2b632}', '.dc a.gd:hover{background:#f2b632}' + HUB_CSS);
       }
-      // 首頁：團本圖文攻略、龍火護符、一般副本任務三塊預設收起、點開才顯示；原本的團本攻略按鈕改名（新版 index.html 已內建時不動）。
+      // 首頁：團本圖文攻略、龍火護符、一般副本任務、60 級之後做什麼四塊預設收起、點開才顯示；原本的團本攻略總整理按鈕移進第一塊（新版 index.html 已內建時不動）。
       if (!html.includes('class="dc gl"')) {
-        html = html.replace('<p class="dc">', '<div class="gbg">' + GL_HTML + DF_HTML + DG_HTML + '</div>\n<p class="dc">');
+        html = html.replace('<p class="dc">', '<div class="gbg">' + GL_HTML + DF_HTML + DG_HTML + L6_HTML + '</div>\n<p class="dc">');
         html = html.replace('.hub:hover{background:#ffc94a}', '.hub:hover{background:#ffc94a}' + GL_CSS);
-        html = html.split('團本攻略：黑龍・地深獸穴・海加爾山之巔').join('團本攻略總整理（影片・文章）');
+        html = html.replace(/ ?<a class="gd" href="guides\.html">團本攻略：[^<]*<\/a>/, '');
       }
       // 首頁：冬幕節按鈕 2026-12-31 拿掉（/winterveil 頁面還在）。
       html = html.replace(/ ?<a class="gd" href="winterveil\.html">[^<]*<\/a>/, '');
-      // 首頁：公會插件下載按鈕（新版 index.html 已內建時不動）。
-      if (!html.includes('href="addon.html"')) html = html.replace('<a class="gd" href="lv60.html">', ADDON_BTN + ' <a class="gd" href="lv60.html">');
       // 首頁：「加入公會」入口，放在需求互助下面（新版 index.html 已內建時不動）。
       if (!html.includes('href="join.html"')) {
         html = html.replace('<span>開任務團、組副本、找人幫忙做東西</span></a>\n', '<span>開任務團、組副本、找人幫忙做東西</span></a>\n<a class="hub join" href="join.html"><b>加入公會</b><span>填角色資料申請入會，管理員會在遊戲裡密你</span></a>\n');
