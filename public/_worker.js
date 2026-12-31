@@ -9,7 +9,7 @@ const GL_HTML = '<details class="gbx"><summary>團本圖文攻略</summary><p cl
 const ADDON_BTN = '<a class="gd" href="addon.html">公會插件下載（0.6 BETA）</a>';
 const DF_HTML = '<details class="gbx"><summary>龍火護符專區</summary><p class="gbs">進黑龍公主的通行證，團隊每個人都要有自己的一個</p><p class="dc gl df"><a class="gd" href="drakefire.html">龍火護符是什麼・怎麼解</a> <a class="gd" href="brd.html">黑石深淵全解教學</a></p></details>';
 const DG_HTML = '<details class="gbx"><summary>一般副本任務影片</summary><p class="gbs">練等時的五人副本，任務一趟全清，聯盟、部落都有</p><p class="dc gl dg"><a class="gd" href="dungeons.html">13～60 級副本任務影片</a></p></details>';
-const L6_HTML = '<details class="gbx"><summary>60 級之後做什麼</summary><p class="gbs">每週必做、地城和鑰匙、任務線、聲望、PvP</p><p class="dc gl"><a class="gd" href="lv60.html">60 級攻略</a></p></details>';
+const L6_HTML = '<details class="gbx"><summary>其他</summary><p class="gbs">滿級後的建議清單、遊戲裡用的公會插件</p><p class="dc gl"><a class="gd" href="lv60.html">60 級之後做什麼</a> ' + ADDON_BTN + '</p></details>';
 const DG_GUIDE = '<p>練等時的五人副本任務，看 <a href="dungeons.html" style="color:#f2b632;font-weight:600">一般副本任務影片</a>：每個副本的任務一趟全清，聯盟、部落都有。</p>';
 const GL_CSS = '.gbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:.5em;align-items:start;margin:.5em 0 .2em}.gbx{border:1px solid #b8860b;border-radius:6px}.gbx summary{display:flex;align-items:center;justify-content:space-between;gap:.8em;min-height:44px;padding:0 .9em;color:#f2b632;font-weight:600;cursor:pointer;list-style:none;border-radius:6px}.gbx summary::-webkit-details-marker{display:none}.gbx summary::after{content:"";flex:none;width:.5em;height:.5em;margin-top:-.25em;border:solid #f2b632;border-width:0 2px 2px 0;transform:rotate(45deg)}.gbx[open] summary::after{margin-top:.25em;transform:rotate(225deg)}.gbx summary:hover{background:#2a2219}.gbx summary:focus-visible{outline:2px solid #f2b632;outline-offset:2px}.gbx .gbs{margin:0;padding:0 .9em .5em;font-size:.85em;color:#d9c9a3}.gbx .dc{padding:0 .9em .75em}.dc.gl{margin:0}.nw{color:#c4160a;background:#fff3c4;border-radius:4px;padding:0 .3em;font-size:.85em;white-space:nowrap;animation:nw 1.1s ease-in-out infinite}@keyframes nw{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.nw{animation:none}}';
 // 攻略頁線上修補：線上的 html 還是舊檔，送出時照這份清單改字（清單來源 patches_src.py）。
@@ -332,13 +332,13 @@ const site = {
       html = html.split('開團專區（留言板）').join('需求互助（留言板）');
       if (!html.includes('href="board.html"')) html = html.replace('<a class="gd" href="guides.html">', '<a class="gd" href="board.html">需求互助（留言板）</a> <a class="gd" href="guides.html">');
       for (const s of SRC_NOTES) html = html.split(s).join('');
-      // 首頁：需求互助放最上面最大一塊，原本的留言板按鈕換成公會插件下載（新版 index.html 已內建時不動）。
+      // 首頁：需求互助放最上面最大一塊，拿掉原本的留言板按鈕（新版 index.html 已內建時不動）。
       if (!html.includes('class="hub"')) {
-        html = html.replace('<a class="gd" href="board.html">需求互助（留言板）</a> ', ADDON_BTN + ' ');
+        html = html.replace('<a class="gd" href="board.html">需求互助（留言板）</a> ', '');
         html = html.replace('<p class="dc">', '<a class="hub" href="board.html"><b>需求互助（留言板）</b><span>開任務團、組副本、找人幫忙做東西</span></a>\n<p class="dc">');
         html = html.replace('.dc a.gd:hover{background:#f2b632}', '.dc a.gd:hover{background:#f2b632}' + HUB_CSS);
       }
-      // 首頁：團本圖文攻略、龍火護符、一般副本任務、60 級之後做什麼四塊預設收起、點開才顯示；原本的團本攻略總整理按鈕移進第一塊（新版 index.html 已內建時不動）。
+      // 首頁：團本圖文攻略、龍火護符、一般副本任務、其他（60 級攻略、公會插件）四塊預設收起、點開才顯示；原本的團本攻略總整理按鈕移進第一塊（新版 index.html 已內建時不動）。
       if (!html.includes('class="dc gl"')) {
         html = html.replace('<p class="dc">', '<div class="gbg">' + GL_HTML + DF_HTML + DG_HTML + L6_HTML + '</div>\n<p class="dc">');
         html = html.replace('.hub:hover{background:#ffc94a}', '.hub:hover{background:#ffc94a}' + GL_CSS);
