@@ -13,3 +13,7 @@ page-data*.json
 # 動畫頁產生的檔案
 scripts/animations/site/
 scripts/animations/preview.html
+
+# /all60 的玩家資料：不進公開 repo，部署時直接從 D1 r41-armory 產生
+public/all60-data/rows.json
+public/all60-data/gear.json

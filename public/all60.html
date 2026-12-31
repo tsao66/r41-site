@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>台灣 PvP 聯盟 60 級裝等查詢</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" type="image/png" sizes="192x192" href="/r-icon.png"><link rel="apple-touch-icon" href="/r-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe6d2,#14110d);--pan:light-dark(#fbf6ea,#1f1a14);--ink:light-dark(#2a2016,#eadfc8);--mut:light-dark(#6d5d48,#a8987c);--line:light-dark(#d6c7a6,#3a3024);--gold:light-dark(#8a5a00,#f2b632);--q0:light-dark(#6f6f6f,#9d9d9d);--q1:light-dark(#3d3d3d,#e8e8e8);--q2:light-dark(#127000,#2fd300);--q3:light-dark(#005fbf,#3a9bff);--q4:light-dark(#8a2fd6,#b866ff);--q5:light-dark(#a85000,#ff8000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}
+header{background:light-dark(#2a2016,#0c0a07);color:#eadfc8;padding:26px 0;border-bottom:3px solid #b8860b}
+h1{font:900 clamp(30px,6vw,46px)/1.1 "Noto Serif TC",serif;color:#f2b632;margin:0;text-wrap:balance}
+header p{margin:10px 0 0;color:#d9c9a3;max-width:62ch}header a{color:#f2b632}
+button{font:inherit;cursor:pointer}
+#q{margin-top:20px}.fs{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:8px;margin-top:8px}
+input,select{font:inherit;width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--pan);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+#cnt{color:var(--mut);font-size:14px;margin:10px 0}
+.m{background:var(--pan);border:1px solid var(--line);border-radius:6px;margin-bottom:6px}
+.m>button,.hd{display:grid;grid-template-columns:3.6rem minmax(0,1.7fr) minmax(0,1.3fr) minmax(0,1.7fr) 4.6rem 4.2rem 3rem;gap:8px;align-items:center;width:100%;padding:9px 12px;text-align:start}
+.m>button{border:0;background:none;color:inherit;min-height:48px}.hd{color:var(--mut);font-size:13px;padding-block:0 6px}
+.nm{font-weight:600;overflow-wrap:anywhere}.sub{color:var(--mut);font-size:13px}.rk{color:var(--mut)}.n{text-align:end;font-variant-numeric:tabular-nums}.ai{font-weight:600;color:var(--gold)}
+.mo{display:none}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:4px 18px;padding:10px 12px 12px;border-top:1px solid var(--line)}
+.gr div{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:6px;font-size:14px;padding:3px 0}.gr small{display:block;color:var(--q2);font-size:13px}.k{color:var(--mut)}
+.q0{color:var(--q0)}.q1{color:var(--q1)}.q2{color:var(--q2)}.q3{color:var(--q3)}.q4{color:var(--q4)}.q5{color:var(--q5)}
+#more{display:block;margin:14px auto;min-height:44px;padding:8px 20px;border:1px solid var(--gold);border-radius:6px;background:none;color:var(--gold)}[hidden]{display:none!important}
+footer{color:var(--mut);font-size:14px;padding:18px 0 40px}footer a{color:var(--gold)}footer p{margin:6px 0;max-width:70ch}
+.fs label{font-size:13px;color:var(--mut)}.fs select{display:block;margin-top:2px;text-overflow:ellipsis}.note{padding:10px 12px;border-top:1px solid var(--line);color:var(--mut)}.nf{color:var(--mut)}
+@media(max-width:640px){.m>button,.hd{grid-template-columns:2.9rem minmax(0,1fr) 3.6rem}.hm{display:none}.fs{grid-template-columns:1fr 1fr}.fs label:nth-child(2){grid-column:1/-1;grid-row:2}.mo{display:block}}
+</style></head><body>
+<header><div class="w"><h1>台灣 PvP 聯盟<br>60 級裝等查詢</h1><p id="lead">載入中…</p><p><a href="/">回公會首頁</a></p></div></header>
+<main class="w" id="mn" hidden>
+<input id="q" type="search" placeholder="搜尋角色或公會名稱" aria-label="搜尋角色或公會名稱" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="fs"><label>職業<select id="fc"></select></label><label>公會<select id="fg"></select></label><label>排序<select id="fs"><option value="a">裝等高到低</option><option value="d">最近上線</option><option value="n">名字</option></select></label></div>
+<p id="cnt" aria-live="polite"></p>
+<div class="hd"><span>名次</span><span>角色</span><span class="hm">職業／天賦</span><span class="hm">公會</span><span class="hm n">上線</span><span class="n">裝等</span><span class="hm n">史詩</span></div>
+<div id="ml"></div><button id="more" type="button" hidden></button>
+</main>
+<footer><div class="w" id="ft" hidden>
+<p>裝備是每個人上次登出時身上的那套，可能是補裝或 PvP 裝。</p>
+<p>裝等是平均值，由這裡自己計算，不含襯衣和外袍。空欄和查不到裝等的裝備不計，查得到的少於 13 件就不顯示。</p>
+<p>名單估計涵蓋八成左右的台灣 PvP 聯盟 60 級，沒有公會的人大多不在裡面。</p>
+<p>資料來自暴雪官方角色資料，1 月 30 日起這頁會自動停止顯示。</p>
+</div></footer>
+<script>{
+const END=Date.UTC(2027,0,29,16),B='/all60-data/'; // 2027-01-30 00:00 台北：暴雪資料 30 天期限，重抓後改這裡和 _worker.js 的 ALL60_END
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SL=['頭','頸','肩','背','胸','手腕','手','腰','腿','腳','戒指1','戒指2','飾品1','飾品2','主手','副手','遠程/聖物'],CL=['戰士','聖騎士','獵人','盜賊','牧師','薩滿','法師','術士','德魯伊'],RC=['人類','矮人','夜精靈','地精','高天盟天裔精靈'];
+const N=s=>s.normalize('NFKD').replace(/[\u0300-\u036f\s]/g,'').toLowerCase(),D0=Date.UTC(2026,9,1);
+const day=d=>{if(d<0)return '';const x=new Date(D0+d*864e5);return x.getUTCMonth()+1+'/'+x.getUTCDate()};
+const get=f=>fetch(B+f).then(r=>{if(!r.ok)throw r.status;return r.json()});
+let D,R,shown=50,gp;
+const gear=()=>gp??=Promise.all([get('items.json'),get('gear.json')]).catch(()=>{gp=null;return null});
+const over=()=>{$('mn').hidden=$('ft').hidden=true;$('lead').textContent='這份資料已經到期，重新整理後會再放上來。'};
+const il=a=>a==null?'—':(a/10).toFixed(1);
+const main=r=>r.t.split('/')[0].replace(/\d+$/,'');
+const detail=(r,g)=>{if(!g)return '<div class="note">裝備沒有載入成功，請再點一次。</div>';const [I,G]=g;
+ return `<div class="gr">${G.gear[r.i].map((x,k)=>{const [i,e]=Array.isArray(x)?x:[x];if(i<0)return `<div><span class="k">${SL[k]}</span><span class="k">空</span></div>`;const v=I[i];return `<div><span class="k">${SL[k]}</span><span><span class="q${+v[2]}">${E(v[1])}</span>${v[3]==null?'':` <span class="sub">${+v[3]}</span>`}${e==null?'':`<small>${E(G.e[e])}</small>`}</span></div>`}).join('')}${[['天賦',r.t||'無資料'],['種族',RC[r.r]||'無資料'],['史詩',r.e+' 件'],[CL[r.c]+'名次',r.a==null?'—':'第 '+r.cr+' 名'],['時間',r.at||(r.d<0?'無資料':day(r.d)+' 上線')]].map(([k,v])=>`<div><span class="k">${k}</span><span>${E(v)}</span></div>`).join('')}</div>`};
+let list=[];
+const row=r=>`<div class="m"><button type="button" data-i="${r.i}" aria-expanded="false"><span class="rk">${r.a==null?'—':r.k}</span><span class="nm">${E(r.n)}<span class="sub mo">${CL[r.c]} ${E(main(r))}${r.g?'・'+E(r.g):''}</span></span><span class="hm">${CL[r.c]} <span class="sub">${E(main(r))}</span></span><span class="hm sub">${E(r.g||'沒有公會')}</span><span class="hm sub n">${r.at?'12/29':day(r.d)}</span><span class="n ai">${il(r.a)}</span><span class="hm n q4">${r.e}</span></button></div>`;
+const more=()=>{$('more').hidden=list.length<=shown;$('more').textContent=`顯示更多（還有 ${(list.length-shown).toLocaleString()} 位）`};
+const draw=()=>{shown=50;const q=N($('q').value),c=$('fc').value,g=$('fg').value,s=$('fs').value;
+ list=R.filter(r=>(c===''||r.c==c)&&(g===''||r.gi==g)&&(!q||r.s.includes(q)||r.gs.includes(q)));
+ if(s=='d')list.sort((a,b)=>b.d-a.d||a.i-b.i);if(s=='n')list.sort((a,b)=>a.n.localeCompare(b.n,'zh-Hant'));
+ if(q){const w=r=>r.s==q?0:r.s.startsWith(q)?1:r.s.includes(q)?2:3;list.sort((a,b)=>w(a)-w(b))}
+ $('cnt').textContent=`${list.length.toLocaleString()} 位，點角色看裝備`;
+ $('ml').innerHTML=list.slice(0,shown).map(row).join('')||'<p class="nf">找不到這個名字。名單沒有涵蓋所有人，沒有公會的角色大多不在裡面。</p>';more()};
+if(Date.now()>=END)over();else get('rows.json').then(d=>{D=d;
+ let k=0,p;const cn={},cp={},cr={};
+ R=d.rows.map((x,i)=>{const [n,c,r,g,t,a,e,dd,at]=x;if(a!==p){k=i+1;p=a}cn[c]=(cn[c]||0)+1;if(a!==cp[c]){cr[c]=cn[c];cp[c]=a}const gn=g<0?'':d.g[g];return {i,n,c,r,gi:g,g:gn,t:t<0?'':d.t[t],a,e,d:dd,at,k,cr:cr[c],s:N(n),gs:N(gn)}});
+ const f=s=>s.slice(5).replace('-','/').replace(/^0/,'');
+ $('lead').textContent=`收錄 ${R.length.toLocaleString()} 位玩家，${f(d.from)}～${d.to.slice(11)} 從暴雪官方讀到的裝備。`;
+ $('fc').innerHTML='<option value="">全部職業</option>'+CL.map((c,i)=>`<option value="${i}">${c}（${cn[i]}）</option>`).join('');
+ const gc={};for(const r of R)gc[r.gi]=(gc[r.gi]||0)+1;
+ $('fg').innerHTML='<option value="">全部公會</option>'+Object.entries(gc).sort((a,b)=>(a[0]<0)-(b[0]<0)||b[1]-a[1]).map(([g,n])=>`<option value="${g}">${E(g<0?'沒有公會':d.g[g])}（${n}）</option>`).join('');
+ $('mn').hidden=$('ft').hidden=false;draw();(window.requestIdleCallback||setTimeout)(gear)
+}).catch(e=>{e===410?over():$('lead').textContent='資料沒有載入成功，請重新整理頁面。'});
+let w;$('q').oninput=()=>{clearTimeout(w);w=setTimeout(draw,150)};
+$('fc').onchange=$('fg').onchange=$('fs').onchange=draw;
+$('more').onclick=()=>{$('ml').insertAdjacentHTML('beforeend',list.slice(shown,shown+50).map(row).join(''));shown+=50;more()};
+$('ml').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const m=b.parentNode,o=b.getAttribute('aria-expanded')=='true';while(b.nextSibling)b.nextSibling.remove();b.setAttribute('aria-expanded',!o);if(o)return;
+ b.insertAdjacentHTML('afterend','<div class="note">載入中…</div>');const g=await gear();if(b.getAttribute('aria-expanded')!='true')return;while(b.nextSibling)b.nextSibling.remove();b.insertAdjacentHTML('afterend',detail(R[b.dataset.i],g));if(!g)b.setAttribute('aria-expanded','false')};
+}</script></body></html>

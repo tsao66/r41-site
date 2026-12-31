@@ -25,7 +25,7 @@
 
 ## 頁面
 
-首頁 `/`、`/board`（需求互助）、`/guides`、`/onyxia`、`/barrow-deeps`（前五王各有一頁 `/barrow-deeps/<王>`，檔案在 `public/raidanim/`）、`/hyjal`、`/winterveil`、`/lv60`、`/addon`、`/drakefire`（龍火護符）、`/brd`（黑石深淵）、`/dungeons`（副本任務影片專區）、`/raids-edit`（管理員編輯本週開團）、`/join`（加入公會，含入會說明與同意勾選）、`/join-admin`。
+首頁 `/`、`/board`（需求互助）、`/guides`、`/onyxia`、`/barrow-deeps`（前五王各有一頁 `/barrow-deeps/<王>`，檔案在 `public/raidanim/`）、`/hyjal`、`/winterveil`、`/lv60`、`/addon`、`/drakefire`（龍火護符）、`/brd`（黑石深淵）、`/dungeons`（副本任務影片專區）、`/raids-edit`（管理員編輯本週開團）、`/join`（加入公會，含入會說明與同意勾選）、`/join-admin`、`/top100`（各職業前 100 名）、`/all60`（台灣 PvP 聯盟 60 級裝等查詢）。
 
 已下架：`/gold`（賺G攻略，2026-12-23）。舊連結由 `_worker.js` 轉回首頁；內容留在 git 歷史（commit `b0105c7`）。
 
@@ -33,6 +33,8 @@
 
 每次部署要經 Pages API，並一起帶上 `_worker.js` + `_routes.json`，且保留 D1 綁定和 `ADMIN_PASSWORD`。
 在 Cloudflare 後台直接上傳 zip 會讓留言板後端消失。每次部署都是完整快照，一次只能有一個人部署。
+
+`/all60-data/rows.json` 和 `gear.json`（玩家資料）只在 Cloudflare 上，不在這個 repo；用基底部署的檔案清單部署時會自動保留。2027-01-30 起 `_worker.js`（`ALL60_END`）不再送出這些資料。
 
 ## 沒有放進來的東西
 

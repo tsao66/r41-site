@@ -9,7 +9,7 @@ const GL_HTML = '<details class="gbx"><summary>團本圖文攻略</summary><p cl
 const ADDON_BTN = '<a class="gd" href="addon.html">公會插件下載（0.6 BETA）</a>';
 const DF_HTML = '<details class="gbx"><summary>龍火護符專區</summary><p class="gbs">進黑龍公主的通行證，團隊每個人都要有自己的一個</p><p class="dc gl df"><a class="gd" href="drakefire.html">龍火護符是什麼・怎麼解</a> <a class="gd" href="brd.html">黑石深淵全解教學</a></p></details>';
 const DG_HTML = '<details class="gbx"><summary>一般副本任務影片</summary><p class="gbs">練等時的五人副本，任務一趟全清，聯盟、部落都有</p><p class="dc gl dg"><a class="gd" href="dungeons.html">13～60 級副本任務影片</a></p></details>';
-const L6_HTML = '<details class="gbx"><summary>其他</summary><p class="gbs">滿級後的建議清單、遊戲裡用的公會插件</p><p class="dc gl"><a class="gd" href="lv60.html">60 級之後做什麼</a> ' + ADDON_BTN + '</p></details>';
+const L6_HTML = '<details class="gbx"><summary>其他</summary><p class="gbs">滿級攻略、查別人的裝等、公會插件</p><p class="dc gl"><a class="gd" href="lv60.html">60 級之後做什麼</a> <a class="gd" href="all60.html">60 級裝等查詢（台灣 PvP 聯盟）</a> ' + ADDON_BTN + '</p></details>';
 const DG_GUIDE = '<p>練等時的五人副本任務，看 <a href="dungeons.html" style="color:#f2b632;font-weight:600">一般副本任務影片</a>：每個副本的任務一趟全清，聯盟、部落都有。</p>';
 const GL_CSS = '.gbg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:.5em;align-items:start;margin:.5em 0 .2em}.gbx{border:1px solid #b8860b;border-radius:6px}.gbx summary{display:flex;align-items:center;justify-content:space-between;gap:.8em;min-height:44px;padding:0 .9em;color:#f2b632;font-weight:600;cursor:pointer;list-style:none;border-radius:6px}.gbx summary::-webkit-details-marker{display:none}.gbx summary::after{content:"";flex:none;width:.5em;height:.5em;margin-top:-.25em;border:solid #f2b632;border-width:0 2px 2px 0;transform:rotate(45deg)}.gbx[open] summary::after{margin-top:.25em;transform:rotate(225deg)}.gbx summary:hover{background:#2a2219}.gbx summary:focus-visible{outline:2px solid #f2b632;outline-offset:2px}.gbx .gbs{margin:0;padding:0 .9em .5em;font-size:.85em;color:#d9c9a3}.gbx .dc{padding:0 .9em .75em}.dc.gl{margin:0}.nw{color:#c4160a;background:#fff3c4;border-radius:4px;padding:0 .3em;font-size:.85em;white-space:nowrap;animation:nw 1.1s ease-in-out infinite}@keyframes nw{50%{opacity:.25}}@media(prefers-reduced-motion:reduce){.nw{animation:none}}';
 // 攻略頁線上修補：線上的 html 還是舊檔，送出時照這份清單改字（清單來源 patches_src.py）。
@@ -312,6 +312,7 @@ function xmas(html, now) {
     .replace(/<\/body>(?![\s\S]*<\/body>)/, () => off + '</body>');
 }
 
+const ALL60_END = Date.UTC(2027, 0, 29, 16); // 2027-01-30 00:00 台北
 const site = {
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -321,6 +322,13 @@ const site = {
     // 賺G攻略 2026-12-23 下架：舊連結回首頁。
     if (/^\/gold(\.html|\/)?$/.test(url.pathname)) return Response.redirect(url.origin + '/', 302);
     if ((req.method === 'GET' || req.method === 'HEAD') && /^\/barrow-deeps(\.html)?(\/|$)/.test(url.pathname)) return barrow(req, env, url);
+    // 60 級裝等查詢的玩家資料：暴雪規定 30 天內要重抓或刪除，到期後不再送出（重抓後改 ALL60_END 和 all60.html 的 END）。
+    if (url.pathname.startsWith('/all60-data/')) {
+      const x = { 'x-robots-tag': 'noindex' };
+      if (Date.now() >= ALL60_END) return new Response('gone', { status: 410, headers: { ...x, 'cache-control': 'no-store' } });
+      const r = await env.ASSETS.fetch(req), h = new Headers(r.headers); h.set('x-robots-tag', 'noindex');
+      return new Response(r.body, { status: r.status, headers: h });
+    }
     const isHome = url.pathname === '/' || url.pathname === '/index.html';
     let areq = req;
     { const hh = new Headers(req.headers); hh.delete('if-none-match'); hh.delete('if-modified-since'); areq = new Request(req, { headers: hh }); }

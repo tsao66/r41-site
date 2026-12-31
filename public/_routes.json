@@ -1,1 +1,1 @@
-{"version":1,"include":["/api/*","/","/index.html","/hyjal","/barrow-deeps","/barrow-deeps/*","/onyxia","/guides","/gold","/gold/","/gold.html","/brd","/lv60","/winterveil","/addon","/board","/join","/drakefire","/dungeons","/join-admin","/raids-edit"],"exclude":[]}
+{"version":1,"include":["/api/*","/","/index.html","/hyjal","/barrow-deeps","/barrow-deeps/*","/onyxia","/guides","/gold","/gold/","/gold.html","/brd","/lv60","/winterveil","/addon","/board","/join","/drakefire","/dungeons","/join-admin","/raids-edit","/all60-data/*"],"exclude":[]}
