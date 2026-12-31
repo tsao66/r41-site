@@ -34,7 +34,7 @@
 每次部署要經 Pages API，並一起帶上 `_worker.js` + `_routes.json`，且保留 D1 綁定和 `ADMIN_PASSWORD`。
 在 Cloudflare 後台直接上傳 zip 會讓留言板後端消失。每次部署都是完整快照，一次只能有一個人部署。
 
-插件 zip（`/R41-v0.7.0-BETA.zip`，內含玩家資料）、`/all60-data/rows.json` 和 `gear.json`（玩家資料）只在 Cloudflare 上，不在這個 repo；用基底部署的檔案清單部署時會自動保留。2027-01-30 起 `_worker.js`（`ALL60_END`）不再送出這些資料。
+插件 zip（`/R41-v0.7.2-BETA.zip`，內含玩家資料）、`/all60-data/rows.json` 和 `gear.json`（玩家資料）只在 Cloudflare 上，不在這個 repo；用基底部署的檔案清單部署時會自動保留。2027-01-30 起 `_worker.js`（`ALL60_END`）不再送出這些資料。
 
 ## 沒有放進來的東西
 

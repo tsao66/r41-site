@@ -6,7 +6,7 @@ const GAP_SEC = 10;          // 同一個人兩則留言至少隔幾秒
 const PAGE = 50;
 const HUB_CSS = '.hub{display:flex;align-items:center;gap:.6em;margin:.5em 0 .2em;padding:.55em .9em;border-radius:6px;background:#f2b632;color:#3a2a10;text-decoration:none;white-space:nowrap;overflow:hidden}.hub b{color:#1a140c;flex:none}.hub span{font-size:.9em;overflow:hidden;text-overflow:ellipsis}.hub:hover{background:#ffc94a}';
 const GL_HTML = '<details class="gbx"><summary>團本圖文攻略</summary><p class="gbs">含站位圖、動畫</p><p class="dc gl"><a class="gd" href="onyxia.html">黑龍公主</a> <a class="gd" href="barrow-deeps.html">地深獸穴八王 <b class="nw">(NEW)</b></a> <a class="gd" href="hyjal.html">海加爾山之巔 13 王</a> <a class="gd" href="guides.html">團本攻略總整理（影片・文章）</a></p></details>';
-const ADDON_BTN = '<a class="gd" href="addon.html">公會插件下載（0.7 BETA）</a>';
+const ADDON_BTN = '<a class="gd" href="addon.html">公會插件下載（0.7.2 BETA）</a>';
 const DF_HTML = '<details class="gbx"><summary>龍火護符專區</summary><p class="gbs">進黑龍公主的通行證，團隊每個人都要有自己的一個</p><p class="dc gl df"><a class="gd" href="drakefire.html">龍火護符是什麼・怎麼解</a> <a class="gd" href="brd.html">黑石深淵全解教學</a></p></details>';
 const DG_HTML = '<details class="gbx"><summary>一般副本任務影片</summary><p class="gbs">練等時的五人副本，任務一趟全清，聯盟、部落都有</p><p class="dc gl dg"><a class="gd" href="dungeons.html">13～60 級副本任務影片</a></p></details>';
 const L6_HTML = '<details class="gbx"><summary>其他</summary><p class="gbs">滿級攻略、查別人的裝等、公會插件</p><p class="dc gl"><a class="gd" href="lv60.html">60 級之後做什麼</a> <a class="gd" href="all60.html">60 級裝等查詢（台灣 PvP 聯盟）</a> ' + ADDON_BTN + '</p></details>';
