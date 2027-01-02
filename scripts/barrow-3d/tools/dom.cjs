@@ -1,0 +1,13 @@
+const { JSDOM } = require('jsdom'), fs = require('fs'), gl = require('gl'), { createCanvas } = require('@napi-rs/canvas');
+const html = fs.readFileSync('index.html', 'utf8').replace('<script src="ravus.js"></script>', () => '<script>' + fs.readFileSync('ravus.js', 'utf8').replace(/<\/script/g, '<\\/script') + '</script>');
+const spoken = []; let raf = []; const errs = [];
+const { VirtualConsole } = require('jsdom'); const vc = new VirtualConsole(); vc.on('jsdomError', e => errs.push(e.stack || e.message)); vc.on('error', (...a) => errs.push(a.join(' '))); vc.on('warn', (...a) => errs.push(a.join(' ')));
+const slow = +process.argv[2] || 0;
+const dom = new JSDOM(html, { runScripts: 'dangerously', virtualConsole: vc, pretendToBeVisual: false, beforeParse(w) {
+  w.requestAnimationFrame = f => raf.push(f); w.ResizeObserver = class { observe() {} }; w.IntersectionObserver = class { constructor(f) { this.f = f; } observe() { this.f([{ isIntersecting: true }]); } };
+  w.HTMLElement.prototype.getBoundingClientRect = () => ({ width: 480, height: 270 }); w.HTMLElement.prototype.scrollTo = () => {};
+  w.HTMLCanvasElement.prototype.getContext = function (k) { if (k === '2d') { const c = this._c ||= createCanvas(this.width, this.height); if (c.width !== this.width) { c.width = this.width; c.height = this.height; } const x = c.getContext('2d'); return x; } return this._g ||= gl(480, 270, { antialias: true }, { contextType: 'webgl2' }); };
+  w.SpeechSynthesisUtterance = class { constructor(t) { this.text = t; } }; let cur; w.speechSynthesis = { getVoices: () => [{ lang: 'zh-TW', name: 'Test', voiceURI: 't' }], addEventListener() {}, cancel() { cur = null; }, speak(u) { spoken.push(u.text); cur = u; w.__sp = { u, left: u.text.length / 4.5 * (slow || 1) }; u.onstart?.(); } };
+} });
+setTimeout(() => { const w = dom.window, d = w.document; console.log('mounted', !!w.__o3, 'errors', errs.slice(0, 3)); const p = w.__o3; d.querySelector('.o3-go').click(); let now = 0, wait = 0; for (let i = 0; i < 9000 && (i < 5 || d.querySelector('.o3-play').textContent === '暫停'); i++) { now += 50; const s = w.__sp; if (s) { s.left -= .05; if (s.left <= 0) { w.__sp = null; s.u.onend(); } } const t0 = p.t; if (i % 40 === 0) { const r = raf; raf = []; r.forEach(f => f(now)); } else p.step(.05); if (p.t === t0) wait += .05; }
+  console.log('end t', p.t.toFixed(1), 'real', (now / 1000).toFixed(0), 'waited', wait.toFixed(1), 'spoken', spoken.length, 'sub', d.querySelector('.o3-sub').textContent, 'hp', d.querySelector('.o3-hp em').textContent); d.querySelectorAll('.o3-chap button')[10].click(); console.log('seek', p.t.toFixed(1), d.querySelector('.o3-title')?.textContent || ''); console.log('errors', [...new Set(errs)].slice(0, 5)); process.exit(0); }, 800);

@@ -10,3 +10,5 @@
 注意：
 - `public/barrow-deeps.html` 是圖片來源，worker 依固定位置切圖（`BD_LEN`、`BD_IMG`），改動這個檔案時要一起重算。
 - 網域的瀏覽器快取是 4 小時，改 js／css 後，看過舊版的人要重新整理才會拿到新檔。
+
+2027-01-02 起：`/barrow-deeps/ravus`（第 6 王 3D 動畫）和入口頁的改動直接寫在 `public/raidanim/pages/`（見 `scripts/barrow-3d/site_pages.py`）。重跑 `pages.mjs`／`templates.mjs` 會蓋掉，之後改字請直接改 `pages/*.txt` 並換 `_worker.js` 的 `BD_V`。
